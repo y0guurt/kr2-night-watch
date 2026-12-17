@@ -77,7 +77,7 @@
         booking.querySelector(':invalid')?.focus();
         return;
       }
-      notify('Демо: заявка прошла проверку. Реальная бронь не создавалась и данные никуда не отправлялись.');
+      notify('Параметры заявки проверены. Бронь не создана: онлайн-отправка пока недоступна.');
       booking.reset();
       booking.classList.remove('was-validated');
       updateSummary();
@@ -106,7 +106,7 @@
       if (form.closest('.modal')) {
         bootstrap.Modal.getInstance(quickModal)?.hide();
       }
-      notify('Демо: форма заполнена корректно. Данные никуда не отправлены.');
+      notify('Форма заполнена корректно. Данные не отправлены.');
       form.reset();
       form.classList.remove('was-validated');
     });
