@@ -1,0 +1,79 @@
+/* NIGHT WATCH — homepage redesign. Shared Bootstrap and booking styles stay intact. */
+.home-page {--nw-accent:#ab96f5;--nw-teal:#a9a0d4;--nw-line:rgba(185,175,219,.16);background:#0b0c13;color:#f5f3fc}
+.home-page .site-header {background:rgba(11,12,19,.97)}
+.home-page .site-navbar {min-height:80px}
+.home-page .brand-logo {filter:none}
+.home-page .nav-link {font-weight:600}
+.home-page .btn {border-radius:9px;box-shadow:none}
+.home-page .btn-glow {background:#ae98f6;border-color:#ae98f6;color:#171022;box-shadow:none}
+.home-page .btn-glow:hover,.home-page .btn-glow:focus-visible {background:#c2b1ff;border-color:#c2b1ff;box-shadow:none}
+.home-page .btn-outline-bright {border-color:#49465a;background:transparent}
+.home-page .btn-outline-bright:hover {background:#201c2e;border-color:#a890eb}
+.home-hero {padding-top:32px}
+.home-hero-panel {position:relative;isolation:isolate;overflow:hidden;border:1px solid #343141;border-radius:20px;min-height:510px;background:radial-gradient(ellipse at 79% 50%,#29213d 0%,#171625 38%,#13141e 72%)}
+.home-hero-copy {padding:clamp(32px,5vw,66px);padding-right:10px;z-index:1}
+.home-kicker,.home-page main .eyebrow {color:#b4a0f4;letter-spacing:.16em;font-size:12px;font-weight:750}
+.home-hero h1 {font-weight:850;font-size:clamp(40px,5.15vw,76px);letter-spacing:-.06em;line-height:1.04;margin:23px 0 24px;overflow-wrap:normal}
+.home-hero h1 span {color:#b5a0f4}
+.home-hero-copy p {max-width:535px;color:#b8b5c7;font-size:clamp(15px,1.3vw,18px);line-height:1.7;margin-bottom:30px}
+.home-hero-art {display:grid;place-items:center;min-height:440px;position:relative;padding:32px 38px 32px 0}
+.home-hero-art:before {content:"";position:absolute;inset:30px 36px 30px 0;background-image:linear-gradient(#b29deb09 1px,transparent 1px),linear-gradient(90deg,#b29deb09 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000 20%,transparent 73%);pointer-events:none}
+.home-mark {position:relative;display:grid;justify-items:center;align-content:center;width:min(100%,390px);aspect-ratio:1;border:1px solid #5b4b7c;border-radius:50%;background:radial-gradient(circle,#38254c55,transparent 68%)}
+.home-mark img {width:83%;height:auto;margin-top:-30px;margin-bottom:-48px;filter:saturate(.75);object-fit:contain}
+.home-mark-name {font-size:clamp(18px,2.1vw,30px);font-weight:850;letter-spacing:.04em;line-height:1.2;text-align:center;padding-bottom:24px}
+.home-mark-name span {color:#b6a1f5}
+.home-mark-name small {display:block;font-size:10px;color:#aaa5be;letter-spacing:.35em;margin-top:8px;font-weight:600}
+.home-page .section-pad {padding:72px 0 0}
+.home-page .section-header {margin-bottom:26px;gap:16px}
+.home-page .section-title {font-size:clamp(29px,3vw,42px);font-weight:780;letter-spacing:-.04em;text-transform:none;margin-top:9px}
+.home-page .section-side {max-width:350px;color:#a6a4b7}
+.home-page .section-link {font-size:14px;font-weight:650;color:#c5b5f6}
+.home-page .zone-card {background:#151620;border:1px solid #30303e;border-radius:15px;box-shadow:none}
+.home-page .zone-card:hover {transform:translateY(-3px);border-color:#685c8c;box-shadow:none}
+.home-page .zone-image {aspect-ratio:1.56;background:#14131c}
+.home-photo-link {display:block;width:100%;height:100%}
+.home-page .zone-tag {pointer-events:none;left:14px;top:14px;padding:7px 10px;background:rgba(14,13,22,.86);color:#ede8ff;border:1px solid #8a7aa35e;border-radius:6px;letter-spacing:.02em;font-size:12px;font-weight:600}
+.home-page .zone-content {padding:23px}
+.home-page .zone-content h3 {font-size:25px;letter-spacing:-.035em;font-weight:770;margin:0 0 9px}
+.home-page .zone-content p {font-size:14px;line-height:1.65;color:#b1aec1;margin-bottom:21px}
+.home-page .zone-bottom {flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px}
+.home-page .zone-bottom strong {font-size:22px}
+.home-zone-link {color:#c6b6ff;font-size:13px;font-weight:700;white-space:nowrap}
+.home-zone-link:hover {color:#fff}
+.home-page .feature-card {min-height:0;padding:24px;background:#14151e;border:1px solid #30303d;border-radius:13px}
+.home-page .feature-card:hover {transform:none;border-color:#4b425e}
+.home-page .feature-no {position:static;display:block;color:#a995e4;font-size:12px;letter-spacing:.12em;margin-bottom:18px}
+.home-page .feature-card h3 {font-weight:740;font-size:20px}
+.home-page .tariff-card {background:#151620;border:1px solid #323140;border-radius:15px;padding:25px}
+.home-page .tariff-card--featured {background:#211c30;border-color:#7764a9;box-shadow:none}
+.home-page .tariff-head {margin-bottom:20px;min-height:0}
+.home-page .tariff-card .tariff-price {margin:12px 0 22px}
+.home-page .banner-cta {padding:38px 42px;border-radius:15px;background:#1a1728;border-color:#49405d}
+.home-page .banner-cta h2 {font-weight:800;letter-spacing:-.045em}
+.home-page .banner-cta .btn-light {background:#ae98f6;color:#171022;border-color:#ae98f6;white-space:nowrap}
+.home-page .site-footer {margin-top:72px;background:#0e0f17}
+.home-page .footer-brand {display:inline-flex;align-items:center;gap:5px;font-size:21px;white-space:nowrap}
+.home-page .footer-brand img {width:48px;height:48px;object-fit:contain}
+.home-page .footer-description,.home-page .footer-links a,.home-page .footer-contact {color:#aaa7ba}
+.home-page .footer-bottom {color:#9692a7}
+@media (min-width:992px) { .home-page .container {max-width:1380px;padding-inline:24px} }
+@media (max-width:991.98px) { .home-hero-panel {min-height:0}.home-hero-copy {padding:40px 32px 0}.home-hero-art {min-height:0;padding:20px 30px 34px}.home-mark {width:280px}.home-mark img {margin-top:-17px;margin-bottom:-36px}.home-page .section-pad {padding-top:54px}.home-page .site-footer {margin-top:54px} }
+@media (max-width:575.98px) { .home-hero {padding-top:18px}.home-hero-panel {border-radius:15px}.home-hero-copy {padding:30px 20px 0}.home-hero h1 {font-size:clamp(31px,8.5vw,48px);margin:18px 0}.home-hero-copy p {margin-bottom:22px}.home-actions .btn {width:100%;white-space:normal}.home-hero-art {padding:19px 24px 27px}.home-mark {width:230px}.home-mark-name {font-size:19px;padding-bottom:16px}.home-mark img {margin-top:-18px;margin-bottom:-28px}.home-page .section-pad {padding-top:43px}.home-page .banner-cta {padding:26px 22px}.home-page .footer-brand {font-size:19px}.home-page .site-footer {margin-top:43px} }
+
+/* Stage 02 — hero and four club metrics. The wolf's alpha edges emit a slow violet glow. */
+.home-hero-panel {min-height:clamp(455px,37vw,535px);background:radial-gradient(ellipse at 82% 50%,#2b223d 0%,#191824 40%,#14151e 75%);}
+.home-hero h1 {font-size:clamp(40px,5.25vw,80px);}
+.home-hero-art {padding:30px 36px 30px 0;}
+.home-mark {width:min(100%,440px);aspect-ratio:auto;min-height:370px;border:0;border-radius:0;background:none;}
+.home-mark img {width:100%;height:auto;margin:-38px 0 -70px;filter:saturate(.88) drop-shadow(0 0 5px rgba(175,144,255,.32));animation:nw-wolf-glow 4.8s ease-in-out infinite;}
+.home-mark-name {padding-bottom:0;font-size:clamp(20px,2.1vw,30px);}
+@keyframes nw-wolf-glow {0%,100% {filter:saturate(.88) drop-shadow(0 0 4px rgba(175,144,255,.32)) drop-shadow(0 0 12px rgba(137,101,239,.12));} 50% {filter:saturate(.96) drop-shadow(0 0 9px rgba(196,166,255,.76)) drop-shadow(0 0 23px rgba(155,113,250,.31));}}
+.home-stats {margin-top:16px;}
+.home-stats-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #30303d;border-radius:14px;overflow:hidden;background:#0d0e16;}
+.home-stat {padding:22px 24px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;}
+.home-stat+.home-stat {border-left:1px solid #30303d;}
+.home-stat strong {color:#b5a0f4;font-size:clamp(22px,2vw,29px);font-weight:780;line-height:1.2;letter-spacing:-.025em;}
+.home-stat span {font-size:15px;line-height:1.5;color:#b1aebe;}
+@media (max-width:991.98px) {.home-hero-panel {min-height:0;}.home-hero-art {padding:12px 24px 32px;}.home-mark {width:320px;min-height:0;}.home-mark img {margin:-25px 0 -54px;}.home-stats-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.home-stat:nth-child(3) {border-left:0;}.home-stat:nth-child(n+3) {border-top:1px solid #30303d;}}
+@media (max-width:575.98px) {.home-hero h1 {font-size:clamp(31px,8.5vw,48px);}.home-hero-art {padding:12px 20px 25px;}.home-mark {width:min(100%,245px);}.home-mark img {margin:-17px 0 -40px;}.home-mark-name {font-size:19px;}.home-stat {padding:15px 13px;min-height:104px;}.home-stat strong {font-size:21px;}.home-stat span {font-size:13px;}}
+@media (prefers-reduced-motion:reduce) {.home-mark img {animation:none;}}
