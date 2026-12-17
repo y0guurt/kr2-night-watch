@@ -3,32 +3,94 @@
   const rail = document.querySelector('[data-device-rail]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (rail) {
-    let timer, hovering = false, focused = false, touching = false;
-    const advance = (direction) => {
-      const first = rail.firstElementChild;
-      if (!first) return;
-      const step = first.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
-      const end = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const current = rail.scrollLeft;
-      const next = direction > 0 && current >= end - 3 ? 0 : direction < 0 && current <= 3 ? end : Math.max(0, Math.min(end, current + direction * step));
-      rail.scrollTo({left:next, behavior:reduced.matches ? 'instant' : 'smooth'});
+    const originals = [...rail.children];
+    const slider = rail.closest('.nw-device-slider');
+    const pause = rail.closest('section').querySelector('[data-device-pause]');
+    const clone = card => {
+      const copy = card.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      copy.querySelectorAll('a,button,[tabindex]').forEach(node => node.tabIndex = -1);
+      return copy;
     };
-    const stop = () => {clearInterval(timer);timer = undefined;};
-    const start = () => {stop();if (!reduced.matches && !hovering && !focused && !touching && !document.hidden) timer = setInterval(() => advance(1), 4200);};
-    const section = rail.closest('section');
-    section.querySelector('[data-device-prev]').addEventListener('click', () => {advance(-1);start();});
-    section.querySelector('[data-device-next]').addEventListener('click', () => {advance(1);start();});
-    section.addEventListener('pointerenter', (e) => {if (e.pointerType === 'mouse') {hovering=true;stop();}});
-    section.addEventListener('pointerleave', () => {hovering=false;start();});
-    section.addEventListener('focusin', () => {focused=true;stop();});
-    section.addEventListener('focusout', (e) => {if (!section.contains(e.relatedTarget)) {focused=false;start();}});
-    rail.addEventListener('touchstart', () => {touching=true;stop();}, {passive:true});
-    rail.addEventListener('touchend', () => {touching=false;start();}, {passive:true});
-    rail.addEventListener('touchcancel', () => {touching=false;start();}, {passive:true});
-    rail.addEventListener('keydown', (e) => {if(e.target===rail && ['ArrowLeft','ArrowRight'].includes(e.key)) {e.preventDefault();advance(e.key==='ArrowRight'?1:-1);}});
-    document.addEventListener('visibilitychange', start);
-    reduced.addEventListener?.('change', start);
-    start();
+    // Two identical copies surround the real cards. Moving one full cycle is visually identical.
+    const before = originals.map(clone), after = originals.map(clone);
+    rail.prepend(...before);
+    rail.append(...after);
+    rail.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+    let cycle = 0, step = 0, position = 0, written = 0, last = 0;
+    let hovering = false, touching = false, touchUntil = 0, manual = 0;
+    let paused = reduced.matches;
+    const mod = (n, m) => ((n % m) + m) % m;
+    const wrap = n => cycle + mod(n - cycle, cycle);
+    const write = n => {
+      position = n;
+      rail.scrollLeft = n;
+      written = rail.scrollLeft;
+    };
+    const measure = () => {
+      if (!originals.length) return;
+      const next = originals[0].getBoundingClientRect().left - before[0].getBoundingClientRect().left;
+      if (next <= 0) return;
+      const phase = cycle ? mod(rail.scrollLeft - cycle, cycle) / cycle : 0;
+      cycle = next;
+      step = cycle / originals.length;
+      manual = 0;
+      write(cycle + phase * cycle);
+    };
+    const sync = () => {
+      // Account for native touch/trackpad scrolling without losing fractional animation progress.
+      if (Math.abs(rail.scrollLeft - written) > .5) {
+        position = rail.scrollLeft;
+        written = position;
+      }
+    };
+    const updatePause = () => {
+      pause.textContent = paused ? 'Продолжить ▶' : 'Пауза ⏸';
+      pause.setAttribute('aria-label', paused ? 'Продолжить автоматическую прокрутку' : 'Приостановить автоматическую прокрутку');
+    };
+    const advance = direction => {
+      if (!cycle) return;
+      sync();
+      if (reduced.matches) { manual = 0; write(wrap(position + direction * step)); }
+      else manual += direction * step;
+    };
+    slider.querySelector('[data-device-prev]').addEventListener('click', () => advance(-1));
+    slider.querySelector('[data-device-next]').addEventListener('click', () => advance(1));
+    pause.addEventListener('click', () => { paused = !paused; updatePause(); });
+    slider.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    slider.addEventListener('pointerleave', () => { hovering = false; });
+    rail.addEventListener('touchstart', () => { touching = true; manual = 0; }, {passive:true});
+    const touchEnd = () => { touching = false; touchUntil = performance.now() + 1000; };
+    rail.addEventListener('touchend', touchEnd, {passive:true});
+    rail.addEventListener('touchcancel', touchEnd, {passive:true});
+    rail.addEventListener('wheel', () => { manual = 0; touchUntil = performance.now() + 700; }, {passive:true});
+    rail.addEventListener('keydown', e => {
+      if (['ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); advance(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    reduced.addEventListener?.('change', () => { paused = reduced.matches; updatePause(); });
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(rail);
+    else window.addEventListener('resize', measure);
+    updatePause();
+    const frame = now => {
+      const dt = last ? Math.min((now - last) / 1000, .05) : 0;
+      last = now;
+      if (cycle && !document.hidden) {
+        sync();
+        const keyboardFocus = slider.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+        if (Math.abs(manual) > .01 && !touching) {
+          const delta = Math.sign(manual) * Math.min(Math.abs(manual), Math.max(100, Math.abs(manual)*5) * dt);
+          manual -= delta;
+          write(wrap(position + delta));
+        } else if (!paused && !hovering && !keyboardFocus && !touching && now >= touchUntil) {
+          write(wrap(position + 32 * dt));
+        }
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
   const grid = document.querySelector('.nw-device-grid');
   if (!grid) return;
