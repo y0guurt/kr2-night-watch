@@ -61,12 +61,12 @@
         byId('zoneTariffTitle').textContent = zone.label + ' — выбери тариф';
         byId('zoneTariffRate').textContent = formatMoney(zone.rate) + ' / час ' + unitLabel(zone);
         byId('zoneTariffGrid').innerHTML = Object.entries(tariffs).map(([key, tariff]) => `
-          <article class="card tariff-card nw-tariff-option ${key === '5h' ? 'tariff-card--featured' : ''}">
+          <article class="card tariff-card nw-tariff-option">
             <span class="nw-tariff-duration">${tariff.label}</span>
             <h3>${tariff.title}</h3>
             <div class="nw-tariff-cost">${formatMoney(totalPrice(zone, tariff))}</div>
             <p>${unitLabel(zone)}</p>
-            <a class="btn ${key === '5h' ? 'btn-glow' : 'btn-outline-bright'} w-100" href="order.html?zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
+            <a class="btn nw-tariff-select w-100" href="order.html?rev=13&amp;zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
           </article>`).join('');
         pickerModal.show(trigger);
       });
