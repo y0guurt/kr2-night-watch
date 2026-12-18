@@ -1,0 +1,40 @@
+/* Interactive layout, styled to match NIGHT WATCH. */
+.nw-seat-panel{margin:23px 0 18px;padding:17px;border-radius:16px;border:1px solid #49405b;background:linear-gradient(145deg,#211c30,#171722 70%)}
+.nw-seat-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.nw-seat-heading h3{font-size:20px;font-weight:800;margin:0 0 6px}
+.nw-seat-heading p{font-size:13px;line-height:1.45;color:#b8afc9;margin:0}
+.nw-seat-count{white-space:nowrap;flex:none;border:1px solid #665589;background:#302542;color:#d4beff;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:750}
+.nw-seat-legend{display:flex;align-items:center;gap:10px 15px;flex-wrap:wrap;margin:15px 0;color:#c3b9d1;font-size:11px}
+.nw-seat-legend span{display:inline-flex;align-items:center;gap:6px}
+.nw-seat-legend i{width:12px;height:12px;border-radius:3px;border:1px solid currentColor}
+.nw-seat-legend i.is-free{color:#7b8b9b;background:#202733}
+.nw-seat-legend i.is-selected{color:#c7acff;background:#a183e4}
+.nw-seat-legend i.is-reserved{color:#b69b6b;background:#54442a}
+.nw-seat-legend i.is-occupied{color:#c7808a;background:#5a303e}
+.nw-seat-map{border:1px solid #363043;border-radius:11px;background:#111119;padding:14px;min-height:75px}
+.nw-seat-map>p,.nw-seat-map:empty{margin:0;color:#a49ab6;font-size:13px}
+.nw-seat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:560px;margin:0 auto}
+.nw-seat-grid.is-vip{grid-template-columns:repeat(3,minmax(0,1fr));max-width:285px}
+.nw-seat-grid.is-standard .nw-seat:nth-child(7n+4){margin-left:7px}
+.nw-seat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;border:1px solid #5b6273;background:#252733;color:#d5d9e7;border-radius:7px;font:inherit;font-weight:700;font-size:11px;padding:5px 2px;transition:background .15s,border-color .15s}
+.nw-seat-monitor{width:20px;height:13px;border:1.5px solid currentColor;border-radius:2px;position:relative;display:block;margin-bottom:3px}
+.nw-seat-monitor:after{content:'';position:absolute;bottom:-4px;left:6px;width:7px;border-bottom:1.5px solid currentColor}
+.nw-seat.is-free:hover,.nw-room-seat.is-free:hover{cursor:pointer;background:#39334e;border-color:#c3a9ff;color:white}
+.nw-seat.is-selected,.nw-room-seat.is-selected{background:#a98be9;border-color:#deccff;color:#1c142b;box-shadow:0 0 12px #a286e94f;cursor:pointer}
+.nw-seat.is-reserved,.nw-room-seat.is-reserved{background:#403525;border-color:#967951;color:#dcc497}
+.nw-seat.is-occupied,.nw-room-seat.is-occupied{background:#492631;border-color:#94515f;color:#e0a2af}
+.nw-seat.is-unknown,.nw-room-seat.is-unknown{color:#787181;background:#1f1d25;border-color:#39323f}
+.nw-seat:disabled,.nw-room-seat:disabled{cursor:not-allowed;opacity:1}
+.nw-seat:focus-visible,.nw-room-seat:focus-visible,.nw-seat-clear:focus-visible{outline:2px solid #e3c9ff;outline-offset:3px}
+.nw-seat-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nw-seat-footer p{font-size:12px;color:#c3b8d5;margin:0}
+.nw-seat-clear{background:none;border:0;color:#c9b0ff;padding:3px;font-size:12px;text-decoration:underline}
+.nw-seat-clear:disabled{color:#81798e;text-decoration:none}
+.nw-seat-note{color:#a097b0;font-size:11px;line-height:1.4;margin:11px 0 0}
+.nw-room-seat{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;padding:14px;border:1px solid #776586;color:#e0d2f6;border-radius:10px;background:#242131;text-align:center}
+.nw-room-title{font-size:16px;font-weight:750}
+.nw-room-layout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nw-room-layout span{border:1px solid currentColor;border-radius:7px;padding:10px 2px;font-size:12px;font-weight:700}
+.nw-room-label{font-size:13px;font-weight:750}
+.nw-seat-summary strong{max-width:65%;text-align:right;overflow-wrap:anywhere}
+@media(max-width:575px){.nw-seat-panel{padding:10px}.nw-seat-map{padding:8px}.nw-seat-grid{gap:4px}.nw-seat-grid.is-standard .nw-seat:nth-child(7n+4){margin-left:3px}.nw-seat{min-height:43px;font-size:9px;gap:2px}.nw-seat-monitor{width:15px;height:10px}.nw-seat-monitor:after{left:4px;width:5px}.nw-seat-heading h3{font-size:17px}.nw-seat-heading{gap:6px}.nw-seat-count{font-size:10px;padding:6px}.nw-seat-legend{gap:6px 9px}}
