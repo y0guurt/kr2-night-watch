@@ -19,10 +19,7 @@
 .nw-device-price {font-size:24px;margin-top:auto;margin-bottom:15px;color:#f5f3fc;line-height:1.3}
 .nw-device-note {color:#a7a3b8;font-size:13px;margin:12px 0 0}
 .devices-page {background:#0b0c13;color:#f5f3fc;--nw-accent:#ab96f5;--nw-teal:#a9a0d4}
-.devices-page .site-header {background:rgba(11,12,19,.97)}
 .devices-page .container {max-width:1380px;padding-inline:24px}
-.devices-page .site-navbar {min-height:80px}
-.devices-page .nav-link {font-weight:600}
 .devices-page .btn-glow {background:#ae98f6;border-color:#ae98f6;color:#171022;box-shadow:none;border-radius:9px}
 .devices-page .btn-glow:hover {background:#c2b1ff;border-color:#c2b1ff;transform:none}
 .devices-page .nw-shop-intro {padding-bottom:26px}

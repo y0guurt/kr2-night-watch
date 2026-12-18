@@ -1,9 +1,5 @@
 /* NIGHT WATCH — homepage redesign. Shared Bootstrap and booking styles stay intact. */
 .home-page {--nw-accent:#ab96f5;--nw-teal:#a9a0d4;--nw-line:rgba(185,175,219,.16);background:#0b0c13;color:#f5f3fc}
-.home-page .site-header {background:rgba(11,12,19,.97)}
-.home-page .site-navbar {min-height:80px}
-.home-page .brand-logo {filter:none}
-.home-page .nav-link {font-weight:600}
 .home-page .btn {border-radius:9px;box-shadow:none}
 .home-page .btn-glow {background:#ae98f6;border-color:#ae98f6;color:#171022;box-shadow:none}
 .home-page .btn-glow:hover,.home-page .btn-glow:focus-visible {background:#c2b1ff;border-color:#c2b1ff;box-shadow:none}

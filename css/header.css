@@ -1,0 +1,55 @@
+/* One header on all pages. Page-specific containers and buttons must not change its geometry. */
+html{scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){html{overflow-y:scroll}}
+.site-header{--nw-accent:#ab96f5;--nw-line:rgba(185,175,219,.16);background:rgba(11,12,19,.97)}
+.site-header .site-navbar{min-height:84px;padding:12px 0}
+.site-header .site-navbar>.container{width:100%;max-width:1380px;padding-inline:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0}
+.site-header .site-navbar .brand{display:flex;flex:none;align-items:center;gap:12px;margin:0 12px 0 0;padding:5px 0;color:#fff!important;white-space:nowrap}
+.site-header .site-navbar .brand-logo{width:62px;height:62px;flex-shrink:0;filter:none}
+.site-header .site-navbar .brand-name{font-size:clamp(16px,1.65vw,22px);font-weight:900;letter-spacing:.045em;line-height:1.17}
+.site-header .site-navbar .brand-name small{font-size:11px;letter-spacing:.25em;line-height:1.17;margin-top:5px}
+.site-header .nw-header-tools{display:flex;align-items:center;gap:12px;flex:none;margin-left:auto}
+.site-header .nw-header-tools .nav-book{display:inline-flex;align-items:center;gap:5px;flex:none;min-height:44px;margin:0;padding:11px 17px!important;border-radius:9px;font-size:15px!important;line-height:20px;font-weight:800;white-space:nowrap;background:#ae98f6;border:1px solid #ae98f6;color:#171022;box-shadow:none}
+.site-header .nw-header-tools .nav-book:hover,.site-header .nw-header-tools .nav-book:focus-visible{background:#c2b1ff;border-color:#c2b1ff;color:#171022;box-shadow:none;transform:none}
+.site-header .nw-orders-button{min-height:44px;font-size:15px;line-height:20px;white-space:nowrap}
+.site-header .nw-profile-button{width:44px;height:44px}
+.site-header .site-navbar .navbar-collapse{flex-basis:100%}
+.site-header .site-navbar .nav-link{position:relative;display:block;font-size:16px!important;font-weight:700;line-height:24px;white-space:nowrap;padding:11px 10px 15px 0!important}
+.site-header .site-navbar .nav-link::after{content:"";position:absolute;left:0;bottom:7px;width:28px;height:3px;max-width:28px;border-radius:2px;background:var(--nw-accent);margin:0;visibility:hidden}
+.site-header .site-navbar .nav-link.active::after{visibility:visible}
+@media(min-width:992px){
+  .site-header .site-navbar .navbar-collapse{border-top:1px solid #ffffff0f;margin-top:8px;padding:6px 0 0;flex-basis:100%!important}
+  .site-header .site-navbar .navbar-nav{gap:clamp(12px,1.6vw,27px)!important;margin:0!important;align-items:center}
+  html{scroll-padding-top:164px}
+}
+@media(max-width:991.98px){
+  .site-header .site-navbar{min-height:74px;padding:8px 0}
+  .site-header .nw-header-tools .nav-book{display:none}
+  .site-header .nw-header-tools{gap:8px}
+  .site-header .site-navbar .navbar-collapse{margin-top:14px;padding-top:8px;padding-bottom:12px;border-top:1px solid var(--nw-line)}
+  .site-header .site-navbar .nav-link{font-size:15px!important;padding:10px 4px 14px!important}
+  .site-header .site-navbar .nav-link::after{left:4px;bottom:6px}
+}
+@media(max-width:575.98px){
+  .site-header .site-navbar>.container{padding-inline:18px}
+  .site-header .site-navbar .brand{gap:5px;margin-right:5px}
+  .site-header .site-navbar .brand-logo{width:48px;height:48px}
+  .site-header .site-navbar .brand-name{font-size:clamp(13px,3.8vw,16px)}
+  .site-header .site-navbar .brand-name small{font-size:9px}
+}
+@media(max-width:460px){
+  .site-header .nw-header-tools{gap:6px}
+  .site-header .site-navbar .brand-logo{width:43px;height:43px}
+  .site-header .nw-orders-button{width:42px;height:42px;min-height:42px;padding:0}
+  .site-header .nw-profile-button{width:40px;height:40px}
+  .site-header .navbar-toggler{padding:5px}
+}
+@media(max-width:360px){
+  .site-header .site-navbar>.container{padding-inline:12px}
+  .site-header .site-navbar .brand-logo{width:34px;height:34px}
+  .site-header .site-navbar .brand-name{font-size:12px}
+  .site-header .site-navbar .brand-name small{font-size:8px}
+  .site-header .nw-header-tools{gap:4px}
+  .site-header .nw-orders-button,.site-header .nw-profile-button{width:35px;height:35px;min-height:35px}
+  .site-header .navbar-toggler{padding:3px}
+}
