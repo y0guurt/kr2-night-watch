@@ -54,7 +54,7 @@
     const list = getOrders().slice().reverse();
     if (!list.length) {
       const p = document.createElement('p'); p.textContent = 'У тебя пока нет бронирований.'; root.append(p);
-      const a = document.createElement('a'); a.href='order.html?rev=17'; a.className='btn btn-glow'; a.textContent='Забронировать место'; root.append(a);
+      const a = document.createElement('a'); a.href='order.html?rev=19'; a.className='btn btn-glow'; a.textContent='Забронировать место'; root.append(a);
     }
     list.forEach(o => {
       const card = document.createElement('article'); card.className='nw-order-item';
@@ -63,7 +63,7 @@
       const price = document.createElement('strong'); price.textContent=money(o.total); head.append(title,price);
       const p = document.createElement('p'); p.textContent=[o.date.split('-').reverse().join('.'),o.time,o.tariffLabel,o.zone==='team'?'Вся комната':o.quantity+' мест'].join(' · ');
       const status = document.createElement('span'); status.className='nw-order-status'; status.textContent='Сохранено в этом браузере · без списания';
-      card.append(head,p); if(Array.isArray(o.seats)&&o.seats.length){const seats=document.createElement('p');seats.className='nw-order-seats';seats.textContent=o.zone==='team'?'Вся комната · 5 ПК + PS5':'Места: '+o.seats.join(', ');card.append(seats);} card.append(status); root.append(card);
+      card.append(head,p); if(Array.isArray(o.seats)&&o.seats.length){const seats=document.createElement('p');seats.className='nw-order-seats';seats.textContent=o.zone==='team'?'Вся комната · 5 ПК + PS5':'Места: '+o.seats.join(', ');card.append(seats);} card.append(status); if(o.promo||o.passHours){const discount=document.createElement('p');discount.textContent=o.passHours?'Списано часов: '+o.passHours:'Промокод: '+o.promo+' · скидка '+money(o.discount);card.append(discount);} const ticket=document.createElement('button');ticket.type='button';ticket.className='btn btn-outline-bright nw-ticket-button';ticket.textContent='Скачать билет с QR-кодом';ticket.addEventListener('click',()=>window.NWTicket.download(o));card.append(ticket);root.append(card);
     });
     orders.show();
   }
@@ -79,6 +79,6 @@
   $('nwProfileButton')?.addEventListener('click',open);
   $('nwOrdersButton')?.addEventListener('click',openOrders);
   window.addEventListener('storage',e=>{ if(e.key===profileKey || e.key===null){orders.hide();update();} });
-  window.NWAccount = {getPhone,getOrders,allOrders,open,openOrders,addOrder(order){const phone=getPhone();if(!phone) return false;return write(ordersKey,[...allOrders(),{...order,phone,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)}]);}};
+  window.NWAccount = {getPhone,getOrders,allOrders,open,openOrders,addOrder(order){const phone=getPhone();if(!phone) return false;const ok=write(ordersKey,[...allOrders(),{...order,phone,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)}]);if(ok)window.NWClub?.changed();return ok;}};
   update();
 })();

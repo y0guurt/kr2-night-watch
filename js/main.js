@@ -66,7 +66,7 @@
             <h3>${tariff.title}</h3>
             <div class="nw-tariff-cost">${formatMoney(totalPrice(zone, tariff))}</div>
             <p>${unitLabel(zone)}</p>
-            <a class="btn nw-tariff-select w-100" href="order.html?rev=17&amp;zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
+            <a class="btn nw-tariff-select w-100" href="order.html?rev=19&amp;zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
           </article>`).join('');
         pickerModal.show(trigger);
       });
@@ -81,7 +81,9 @@
     const phone = field('phone'), account = window.NWAccount;
     const result = field('result'), checkout = field('checkout'), pay = field('pay');
     let pending = null, previousPhone = '', mapKey = '', lastZone = '';
-    const selected = new Set(), seatMap = window.NWSeats;
+    const selected = new Set(), seatMap = window.NWSeats, club = window.NWClub;
+    const promoInput=byId('nwPromoInput'), promoStatus=byId('nwPromoStatus'), usePass=byId('nwUsePass');
+    let appliedPromo='';
     date.min = today();
     const params = new URLSearchParams(location.search);
     if (has(zones, params.get('zone'))) zone.value = params.get('zone');
@@ -107,7 +109,15 @@
       set('summary-quantity',z && count ? (room?'Вся комната · 5 ПК + PS5':String(count)):'—');
       set('summary-seats',count ? (room?'Full Room целиком':[...selected].sort().join(', ')):'—');
       set('summary-price-label','Итого');
-      set('summary-price',z && t && count ? formatMoney(totalPrice(z,t,count)):'—');
+      const eligible=!!(account.getPhone() && z && zone.value==='standard' && t && count && club.balance()>=t.hours*count);
+      usePass.disabled=!eligible;
+      if(!eligible&&usePass.checked)usePass.checked=false;
+      set('nwPassHint',account.getPhone()?'Баланс: '+club.balance()+' ч. '+(eligible?'Можно применить к этой сессии.':'Абонемент подходит только для Standard Zone при достаточном балансе.'):'Войди в профиль для использования абонемента.');
+      const cost=z&&t&&count?club.quote(totalPrice(z,t,count),appliedPromo,usePass.checked,zone.value,t.hours,count):null;
+      byId('summary-discount-row').hidden=!(cost&&!cost.error&&cost.discount>0);
+      set('summary-discount',cost&&!cost.error&&cost.discount>0?'− '+formatMoney(cost.discount):'—');
+      set('summary-price',cost&&!cost.error?formatMoney(cost.total):'—');
+      pay.textContent=usePass.checked?'Подтвердить по абонементу':'Оплатить';
       for(const option of tariff.options) {
         if(!has(tariffs,option.value)) continue;
         const plan = tariffs[option.value];
@@ -169,17 +179,29 @@
       if(p!==previousPhone){phone.value=p?p.slice(1):'';previousPhone=p;}
       invalidate();refresh(true);
     }
+    promoInput.addEventListener('input',()=>{appliedPromo='';promoStatus.textContent='';});
+    promoInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();byId('nwPromoApply').click();}});
+    byId('nwPromoApply').addEventListener('click',()=>{
+      const code=promoInput.value.trim().toUpperCase();
+      if(!code){appliedPromo='';promoStatus.textContent='Промокод сброшен.';}
+      else if(!club.promos[code]){appliedPromo='';promoStatus.textContent='Промокод не найден.';}
+      else{appliedPromo=code;promoInput.value=code;usePass.checked=false;promoStatus.textContent='Применена скидка '+club.promos[code]+'%.';}
+      invalidate();refresh();
+    });
+    usePass.addEventListener('change',()=>{if(usePass.checked){appliedPromo='';promoInput.value='';promoStatus.textContent='Промокод отключён при использовании абонемента.';}invalidate();refresh();});
     booking.addEventListener('input',()=>{invalidate();refresh();});
     booking.addEventListener('change',()=>{invalidate();refresh();});
     byId('nw-seat-clear').addEventListener('click',()=>{selected.clear();invalidate();refresh(true);});
     field('login').addEventListener('click',()=>account?.open());
     window.addEventListener('nw:accountchanged',updateAuth);
     updateAuth();
+    window.addEventListener('nw:clubchanged',()=>{invalidate();refresh(true);});
     window.addEventListener('storage',e=>{if(e.key==='nw-orders-v1'||e.key===null){invalidate();refresh(true);}});
     function candidate(){
       const z=chosen(),t=tariffs[tariff.value],start=Date.parse(date.value+'T'+time.value);
       if(!z || !t || !quantityValid() || !Number.isFinite(start) || start < Date.now()) return null;
-      return {zone:zone.value,zoneLabel:z.label,tariff:tariff.value,tariffLabel:t.label,date:date.value,time:time.value,start,end:start+t.hours*3600000,quantity:quantity(),seats:[...selected].sort(),total:totalPrice(z,t,quantity())};
+      const cost=club.quote(totalPrice(z,t,quantity()),appliedPromo,usePass.checked,zone.value,t.hours,quantity());if(cost.error)return null;
+      return {zone:zone.value,zoneLabel:z.label,tariff:tariff.value,tariffLabel:t.label,date:date.value,time:time.value,start,end:start+t.hours*3600000,quantity:quantity(),seats:[...selected].sort(),...cost};
     }
     booking.addEventListener('submit',event=>{
       event.preventDefault();event.stopPropagation();invalidate();
@@ -201,10 +223,10 @@
       set('nwPayTotal',formatMoney(pending.total));payModal.show();
     });
     byId('nwPayConfirm').addEventListener('click',()=>{
-      if(!pending || pending.profile!==account?.getPhone() || pending.start<Date.now() || !seatMap.available(pending,account.allOrders())){payModal.hide();invalidate();refresh(true);message('Параметры изменились. Проверь бронь ещё раз.',true);return;}
+      if(!pending || pending.profile!==account?.getPhone() || pending.start<Date.now() || !seatMap.available(pending,account.allOrders()) || (pending.passHours&&club.balance()<pending.passHours)){payModal.hide();invalidate();refresh(true);message('Параметры изменились. Проверь бронь ещё раз.',true);return;}
       const {profile,...order}=pending;
       if(!account.addOrder(order)){payModal.hide();message('Не удалось сохранить бронь. Проверь настройки браузера и попробуй снова.',true);return;}
-      payModal.hide();invalidate();selected.clear();refresh(true);set('booking-checkout-summary','Бронь сохранена в «Моих заказах».'); message('Бронь сохранена в разделе «Мои заказы». Деньги не списаны, реальное место не зарезервировано.');
+      payModal.hide();invalidate();selected.clear();refresh(true);set('booking-checkout-summary','Бронь сохранена в «Моих заказах».'); message('Бронь сохранена. Электронный билет с QR-кодом доступен в разделе «Мои заказы». Деньги не списаны, реальное место не зарезервировано.');
     });
   }
 
