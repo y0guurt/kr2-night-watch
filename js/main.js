@@ -128,7 +128,7 @@
     }
     function slot(){
       const t=tariffs[tariff.value],start=Date.parse(date.value+'T'+time.value);
-      return chosen()&&t&&Number.isFinite(start)&&start>Date.now()?{zone:zone.value,start,end:start+t.hours*3600000}:null;
+      return t&&Number.isFinite(start)&&start>Date.now()?{zone:zone.value,start,end:start+t.hours*3600000}:null;
     }
     function renderMap(force=false,focusId=''){
       const req=slot(), id=zone.value;
@@ -139,34 +139,53 @@
       const map=byId('nw-seat-map'),hint=byId('nw-seat-hint'),status=byId('nw-seat-status');
       const ids=seatMap.inventory[id]||[];
       map.replaceChildren();
-      if(!ids.length){selected.clear();map.textContent='Сначала выбери игровую зону.';}
-      const states=req?seatMap.states(id,req.start,req.end,account.allOrders()):{};
-      if(!req) selected.clear();
-      else for(const place of [...selected]) if(states[place]!=='free')selected.delete(place);
-      const addSeat=(parent,place)=>{
-        const state=!req?'unknown':selected.has(place)?'selected':states[place];
+      const allStates=Object.fromEntries(Object.keys(seatMap.inventory).map(z=>[z,req?seatMap.states(z,req.start,req.end,account.allOrders()):{}]));
+      const states=allStates[id]||{};
+      if(!req)selected.clear();
+      else for(const place of [...selected])if(states[place]!=='free')selected.delete(place);
+      const descriptions={unknown:'Выбери дату и время',selected:'Выбрано',free:'Свободно',occupied:'Занято',reserved:'Забронировано'};
+      function switchZone(z){if(zone.value!==z){zone.value=z;selected.clear();lastZone=z;}}
+      function choose(z,place){
+        if(!req||allStates[z][place]!=='free')return;
+        switchZone(z);
+        if(selected.has(place))selected.delete(place);else selected.add(place);
+        invalidate();renderMap(true,place);updateSummary();
+      }
+      function addSeat(parent,z,place){
+        const state=!req?'unknown':(id===z&&selected.has(place))?'selected':allStates[z][place];
         const btn=document.createElement('button');btn.type='button';
         btn.className='nw-seat is-'+state;btn.dataset.seat=place;
         btn.disabled=state==='unknown'||state==='occupied'||state==='reserved';
-        const descriptions={unknown:'Выбери дату и время',selected:'Выбрано',free:'Свободно',occupied:'Занято',reserved:'Забронировано'};
         btn.title=seatMap.labels(place)+' — '+descriptions[state];btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',String(state==='selected'));
         btn.innerHTML='<span class="nw-seat-monitor" aria-hidden="true"></span>';
         const label=document.createElement('span');label.textContent=place;btn.append(label);
-        btn.addEventListener('click',()=>{if(!req||states[place]!=='free')return;if(selected.has(place))selected.delete(place);else selected.add(place);invalidate();renderMap(true,place);updateSummary();});
-        parent.append(btn);
-      };
-      if(id==='team'){
-        const state=!req?'unknown':selected.has('ROOM')?'selected':states.ROOM;
-        const room=document.createElement('button');room.type='button';room.className='nw-room-seat is-'+state;room.dataset.seat='ROOM';room.disabled=state==='unknown'||state==='occupied'||state==='reserved';room.setAttribute('aria-pressed',String(state==='selected'));
-        room.innerHTML='<span class="nw-room-title">Full Room · вся комната</span><span class="nw-room-layout"><span>ПК 1</span><span>ПК 2</span><span>ПК 3</span><span>ПК 4</span><span>ПК 5</span><span>PS5</span></span><span class="nw-room-label">'+({unknown:'Выбери дату и время',free:'Выбрать комнату',selected:'Комната выбрана',occupied:'Комната занята',reserved:'Комната забронирована'}[state])+'</span>';
-        room.addEventListener('click',()=>{if(!req||states.ROOM!=='free')return;if(selected.has('ROOM'))selected.delete('ROOM');else selected.add('ROOM');invalidate();renderMap(true,'ROOM');updateSummary();});map.append(room);
-      }else if(ids.length){
-        const grid=document.createElement('div');grid.className='nw-seat-grid '+(id==='standard'?'is-standard':'is-vip');
-        ids.forEach(place=>addSeat(grid,place));map.append(grid);
+        btn.addEventListener('click',()=>choose(z,place));parent.append(btn);
       }
+      function section(z,title,sub,places,cls){
+        const wrap=document.createElement('section');wrap.className='nw-floor-room '+cls+(id===z?' is-current':'');
+        const head=document.createElement('button');head.type='button';head.className='nw-floor-title';head.setAttribute('aria-pressed',String(id===z));
+        const text=document.createElement('span');text.textContent=title;const count=document.createElement('small');count.textContent=sub;head.append(text,count);
+        head.addEventListener('click',()=>{switchZone(z);invalidate();refresh(true);});wrap.append(head);
+        const grid=document.createElement('div');grid.className='nw-seat-grid '+(z==='vip'?'is-vip':'nw-hall-grid');
+        places.forEach(place=>addSeat(grid,z,place));wrap.append(grid);
+        return wrap;
+      }
+      const floor=document.createElement('div');floor.className='nw-floor-plan';
+      floor.append(section('standard','Standard · зал 1','25 ПК',seatMap.inventory.standard.slice(0,25),'nw-hall-one'));
+      floor.append(section('standard','Standard · зал 2','24 ПК',seatMap.inventory.standard.slice(25),'nw-hall-two'));
+      const corridor=document.createElement('div');corridor.className='nw-floor-corridor';corridor.textContent='Вход / коридор';floor.append(corridor);
+      floor.append(section('vip','VIP Lounge','6 ПК',seatMap.inventory.vip,'nw-floor-vip'));
+      const roomWrap=document.createElement('section');roomWrap.className='nw-floor-room nw-floor-full'+(id==='team'?' is-current':'');
+      const roomTitle=document.createElement('button');roomTitle.type='button';roomTitle.className='nw-floor-title';roomTitle.setAttribute('aria-pressed',String(id==='team'));
+      const roomName=document.createElement('span');roomName.textContent='Full Room';const roomCount=document.createElement('small');roomCount.textContent='5 ПК + PS5';roomTitle.append(roomName,roomCount);
+      roomTitle.addEventListener('click',()=>{switchZone('team');invalidate();refresh(true);});roomWrap.append(roomTitle);
+      const state=!req?'unknown':id==='team'&&selected.has('ROOM')?'selected':allStates.team.ROOM;
+      const room=document.createElement('button');room.type='button';room.className='nw-room-seat is-'+state;room.dataset.seat='ROOM';room.disabled=state==='unknown'||state==='occupied'||state==='reserved';room.setAttribute('aria-pressed',String(state==='selected'));
+      room.innerHTML='<span class="nw-room-layout"><span>ПК 1</span><span>ПК 2</span><span>ПК 3</span><span>ПК 4</span><span>ПК 5</span><span>PS5</span></span><span class="nw-room-label">'+({unknown:'Выбери дату и время',free:'Выбрать комнату',selected:'Комната выбрана',occupied:'Комната занята',reserved:'Комната забронирована'}[state])+'</span>';
+      room.addEventListener('click',()=>choose('team','ROOM'));roomWrap.append(room);floor.append(roomWrap);map.append(floor);
       const free=Object.values(states).filter(s=>s==='free').length;
-      hint.textContent=!ids.length?'Выбери игровую зону.':!req?'Укажи тариф, дату и будущее время, чтобы проверить места.':id==='team'?'Бронируется вся комната с 5 ПК и PS5.':'Нажми на один или несколько свободных компьютеров.';
-      status.textContent=req?(id==='team'?(free?'Комната свободна':'Комната недоступна'):'Свободно '+free+' из '+ids.length):'Выбор пока недоступен.';
+      hint.textContent=!req?'Укажи тариф, дату и время. Выбери зал или место на общей карте.':'Выбери свободные места. При смене зоны предыдущий выбор сбрасывается.';
+      status.textContent=req&&ids.length?(id==='team'?(free?'Комната свободна':'Комната недоступна'):'В выбранной зоне свободно '+free+' из '+ids.length):'Выбери игровую зону и время.';
       set('nw-seat-count',id==='team'?(selected.size?'Комната выбрана':'Не выбрана'):'Выбрано: '+selected.size);
       byId('nw-seat-clear').disabled=!selected.size;
       if(focusId)map.querySelector('[data-seat="'+focusId+'"]')?.focus({preventScroll:true});
@@ -196,7 +215,7 @@
     window.addEventListener('nw:accountchanged',updateAuth);
     updateAuth();
     window.addEventListener('nw:clubchanged',()=>{invalidate();refresh(true);});
-    window.addEventListener('storage',e=>{if(e.key==='nw-orders-v1'||e.key===null){invalidate();refresh(true);}});
+    window.addEventListener('storage',e=>{if(e.key==='nw-orders-v1'||e.key==='nw-passes-v1'||e.key===null){invalidate();refresh(true);}});
     function candidate(){
       const z=chosen(),t=tariffs[tariff.value],start=Date.parse(date.value+'T'+time.value);
       if(!z || !t || !quantityValid() || !Number.isFinite(start) || start < Date.now()) return null;

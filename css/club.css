@@ -39,3 +39,30 @@
 @media(max-width:767px){.nw-pass-grid,.nw-event-grid{grid-template-columns:1fr}.nw-club-card{padding:20px}.nw-club-heading{margin-bottom:18px}}
 @media(max-width:460px){.nw-notification-button{width:40px;height:40px}.nw-promo-row{gap:5px}.nw-promo-row button{font-size:12px;padding:10px 7px}}
 @media(max-width:360px){.nw-notification-button{width:33px;height:33px}.nw-notification-button svg{width:18px}.site-header .site-navbar .brand-logo{width:27px;height:27px}.site-header .site-navbar .brand-name{font-size:11px}.site-header .site-navbar .brand-name small{font-size:7px}.site-header .nw-header-tools{gap:3px}.site-header .nw-orders-button,.site-header .nw-profile-button{width:32px;height:32px;min-height:32px}.site-header .navbar-toggler{padding:2px}}
+/* Team roster, prize funds and internal wallet. */
+.nw-wallet-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;white-space:nowrap;flex:none;border:1px solid #625082;background:#272035;border-radius:10px;color:#d4beff;font-weight:800;font-size:15px}
+.nw-wallet-button:hover{background:#3a2c51;border-color:#a88deb;color:#fff}
+.nw-wallet-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nw-wallet-presets button{border:1px solid #5b4975;background:#2c2340;color:#d9c7ff;border-radius:8px;padding:7px 12px;font-size:14px}
+.nw-roster-dialog{max-width:620px}
+.nw-roster{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.nw-roster-player{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:12px;background:#211d2b;border:1px solid #433951;border-radius:10px}
+.nw-roster-player h3{grid-column:1/-1;font-size:14px;font-weight:750;color:#cdb6fd;margin:0 0 2px}
+.nw-roster-player input{min-width:0;font-size:13px}
+.nw-event-prize{font-size:20px;font-weight:850;color:#cbb3ff;background:#2d2340;border:1px solid #594479;border-radius:10px;padding:10px 12px;width:100%}
+.nw-roster-summary{width:100%;font-size:13px;color:#d5c1f5;overflow-wrap:anywhere}
+.nw-roster-summary p{margin:7px 0;color:#b5aac6}
+@media(max-width:575px){.nw-roster-player{grid-template-columns:1fr}}
+@media(max-width:460px){
+ .site-header .site-navbar>.container{padding-inline:12px}
+ .site-header .site-navbar .brand-logo{width:31px;height:31px}
+ .site-header .site-navbar .brand-name{font-size:11px}
+ .site-header .site-navbar .brand-name small{font-size:7px}
+ .site-header .nw-header-tools{gap:4px}
+ .site-header .nw-orders-button,.site-header .nw-profile-button,.nw-notification-button{width:32px;height:32px;min-height:32px}
+ .site-header .nw-wallet-button{min-height:32px;padding:4px 6px;font-size:11px}
+ .site-header .navbar-toggler{padding:3px}
+ .nw-notification-button svg{width:18px}
+}
+
+.nw-wallet-button{gap:6px}.nw-wallet-label{font-size:12px;font-weight:600;color:#bba9d5}@media(max-width:1199px){.nw-wallet-label{display:none}}
