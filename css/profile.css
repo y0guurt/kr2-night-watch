@@ -67,3 +67,46 @@
 .nw-checkout-panel .nw-payment-note{font-size:.73rem;margin:10px 0 0;color:#a19aaf}
 .nw-session-placeholder img{aspect-ratio:1;object-fit:contain}
 @media(max-width:360px){.site-navbar .brand-name small{font-size:.52rem}.site-navbar .brand-logo{width:34px;height:34px}.nw-header-tools{gap:4px}.nw-profile-button,.nw-orders-button{width:35px;height:35px}.site-navbar .navbar-toggler{padding:3px}}
+
+/* Stage 15 — larger header, wolf and unified booking card. */
+.site-navbar .brand-name{font-size:clamp(16px,1.65vw,22px);letter-spacing:.045em}
+.site-navbar .brand-name small{font-size:11px;letter-spacing:.25em}
+.site-navbar .nav-link{font-size:16px!important;font-weight:700}
+.site-navbar .nw-header-tools .nav-book{font-size:15px!important;padding:11px 17px!important}
+.nw-header-tools .nw-orders-button{font-size:15px}
+@media(min-width:992px){
+  .site-navbar .navbar-nav{gap:clamp(12px,1.6vw,27px)!important}
+  .site-navbar .navbar-collapse{padding-top:6px;margin-top:8px}
+}
+@media(max-width:575px){
+  .site-navbar .brand-name{font-size:clamp(13px,3.8vw,16px)}
+  .site-navbar .brand-name small{font-size:9px}
+  .site-navbar .brand{gap:5px;margin-right:5px}
+  .site-navbar .nav-link{font-size:15px!important}
+}
+@media(max-width:360px){.site-navbar .brand-name{font-size:12px}.site-navbar .brand-name small{font-size:8px}}
+.nw-intro-layout{grid-template-columns:minmax(0,1fr) minmax(200px,38%);gap:clamp(12px,3vw,40px)}
+.nw-intro-wolf img{width:100%;max-width:470px;max-height:365px;aspect-ratio:1;object-fit:contain;transform:scale(1.09)}
+@media(max-width:991px){
+  .nw-intro-layout{grid-template-columns:minmax(0,1fr) 33%;gap:16px}
+  .nw-intro-wolf img{max-height:260px;transform:scale(1.08)}
+}
+@media(max-width:575px){
+  .nw-intro-layout{grid-template-columns:minmax(0,1fr) minmax(88px,29%);gap:8px}
+  .nw-intro-wolf img{max-height:155px;transform:scale(1.12)}
+  .page-intro .nw-intro-copy h1{font-size:clamp(29px,7vw,42px)}
+}
+.nw-booking-heading{font-size:clamp(22px,2.4vw,28px);font-weight:850;margin:0 0 24px;letter-spacing:-.03em}
+.nw-booking-contact-fields{margin-top:5px}
+.summary-panel .nw-checkout-panel{padding:18px 0 0;border:0;border-top:1px solid #494055;border-radius:0;background:none;margin-top:22px}
+.nw-checkout-panel .nw-checkout-status{font-size:.87rem;margin:0 0 12px;color:#aca3bf;min-height:1.4em}
+.nw-checkout-panel.is-ready .nw-checkout-status{color:#d1baff}
+#booking-pay{min-height:49px;font-size:16px}
+#booking-pay:disabled{opacity:1;cursor:not-allowed;background:#2c2936!important;border:1px solid #474151!important;color:#aaa4b5!important;box-shadow:none!important;transform:none!important;pointer-events:auto}
+.nw-support-faq .section-title{font-size:clamp(23px,3vw,34px)}
+.nw-support-faq .section-header{margin-bottom:20px}
+.nw-support-contact{background:#1b1927;border:1px solid #3c354e;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.nw-support-contact h2{font-size:23px;margin:0 0 8px;font-weight:800}
+.nw-support-contact p{color:#b4adca;margin:0}
+.nw-contact-support{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+@media(min-width:992px){html{scroll-padding-top:146px}.nw-setups,.nw-zones-cards{scroll-margin-top:12px}}

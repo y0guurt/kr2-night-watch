@@ -66,7 +66,7 @@
             <h3>${tariff.title}</h3>
             <div class="nw-tariff-cost">${formatMoney(totalPrice(zone, tariff))}</div>
             <p>${unitLabel(zone)}</p>
-            <a class="btn nw-tariff-select w-100" href="order.html?rev=14&amp;zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
+            <a class="btn nw-tariff-select w-100" href="order.html?rev=15&amp;zone=${encodeURIComponent(id)}&amp;tariff=${encodeURIComponent(key)}">Выбрать ↗</a>
           </article>`).join('');
         pickerModal.show(trigger);
       });
@@ -79,7 +79,7 @@
     const field = id => byId('booking-' + id);
     const zone = field('zone'), tariff = field('tariff'), date = field('date'), time = field('time'), qty = field('quantity');
     const phone = field('phone'), account = window.NWAccount;
-    const result = field('result'), checkout = field('checkout');
+    const result = field('result'), checkout = field('checkout'), pay = field('pay');
     let pending = null, previousPhone = '';
     date.min = today();
     const params = new URLSearchParams(location.search);
@@ -92,7 +92,7 @@
     function message(text, error = false) {
       result.hidden = false; result.textContent = text; result.classList.toggle('is-error',error);
     }
-    function invalidate() { pending = null; checkout.hidden = true; result.hidden = true; }
+    function invalidate() { pending = null; pay.disabled = true; checkout.classList.remove('is-ready'); set('booking-checkout-summary','Проверь бронь, чтобы продолжить.'); result.hidden = true; }
     function updateSummary() {
       const z = chosen(), t = has(tariffs,tariff.value) ? tariffs[tariff.value] : null;
       const room = z?.unit === 'room', count = quantityValid() ? quantity() : 0;
@@ -167,8 +167,7 @@
       if(free<req.quantity){message(free?'На выбранное время доступно мест: '+free+'. Измени количество или время.':'На выбранное время свободных мест нет. Выбери другое время.',true);return;}
       pending={...req,profile:account.getPhone()};
       message('По проверке в этом браузере бронь доступна на выбранное время. Можно перейти к оплате.');
-      set('booking-checkout-summary',req.zoneLabel+' · '+req.tariffLabel+' · '+(req.zone==='team'?'Вся комната':req.quantity+' мест'));
-      set('booking-checkout-total',formatMoney(req.total));checkout.hidden=false;
+      set('booking-checkout-summary','Бронь доступна по проверке в этом браузере.'); pay.disabled=false; checkout.classList.add('is-ready');
       if(window.matchMedia('(max-width: 991px)').matches) checkout.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
     });
     document.body.insertAdjacentHTML('beforeend',`<div class="modal fade nw-account-modal" id="nwPayModal" tabindex="-1" aria-labelledby="nwPayTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="nwPayTitle">Подтверждение брони</h2><button class="nw-legal-x" type="button" data-bs-dismiss="modal" aria-label="Закрыть">×</button></div><div class="modal-body"><div class="nw-profile-number" id="nwPayTotal"></div><p class="mt-3">Онлайн-оплата не подключена. Бронь будет сохранена только в этом браузере, без фактического резервирования места и списания денег.</p><button class="btn btn-glow w-100" type="button" id="nwPayConfirm">Подтвердить</button></div></div></div></div>`);
@@ -181,9 +180,20 @@
       if(!pending || pending.profile!==account?.getPhone() || pending.start<Date.now() || available(pending)<pending.quantity){payModal.hide();invalidate();message('Параметры изменились. Проверь бронь ещё раз.',true);return;}
       const {profile,...order}=pending;
       if(!account.addOrder(order)){payModal.hide();message('Не удалось сохранить бронь. Проверь настройки браузера и попробуй снова.',true);return;}
-      payModal.hide();invalidate();message('Бронь сохранена в разделе «Мои заказы». Деньги не списаны, реальное место не зарезервировано.');
+      payModal.hide();invalidate();set('booking-checkout-summary','Бронь сохранена в «Моих заказах».'); message('Бронь сохранена в разделе «Мои заказы». Деньги не списаны, реальное место не зарезервировано.');
     });
   }
+
+  // Prepare an email draft for the club; the visitor sends it from their own mail app.
+  const supportForm = byId('supportForm');
+  supportForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    supportForm.classList.add('was-validated');
+    if (!supportForm.checkValidity()) { supportForm.querySelector(':invalid')?.focus(); return; }
+    const subject = byId('feedback-topic').value;
+    const body = 'Имя: ' + byId('feedback-name').value + '\nE-mail: ' + byId('feedback-email').value + '\n\n' + byId('feedback-text').value;
+    location.href = 'mailto:info@nightwatch.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
 
   // Quick booking modal may be launched from any gaming-zone card.
   const quickModal = byId('quickBookingModal');

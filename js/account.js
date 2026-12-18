@@ -54,7 +54,7 @@
     const list = getOrders().slice().reverse();
     if (!list.length) {
       const p = document.createElement('p'); p.textContent = 'У тебя пока нет бронирований.'; root.append(p);
-      const a = document.createElement('a'); a.href='order.html?rev=14'; a.className='btn btn-glow'; a.textContent='Забронировать место'; root.append(a);
+      const a = document.createElement('a'); a.href='order.html?rev=15'; a.className='btn btn-glow'; a.textContent='Забронировать место'; root.append(a);
     }
     list.forEach(o => {
       const card = document.createElement('article'); card.className='nw-order-item';
