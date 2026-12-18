@@ -32,7 +32,7 @@
 #find-us,#faq,#feedback{scroll-margin-top:14px}
 @media(max-width:767px){.nw-contact-tile,.nw-support-tile{padding:18px;min-height:auto}.nw-map-panel,.nw-visit-panel,.nw-support-content .nw-support-faq{padding:18px}.nw-contact-section{padding-top:22px}.nw-contact-map-section,.nw-support-content{padding-bottom:40px}.nw-map-frame{height:330px}.nw-map-heading .btn,.nw-map-footer .btn{width:100%}.nw-contact-tile{gap:12px}}
 /* Shared fixed virtual assistant. */
-.nw-chat-widget{position:fixed;right:24px;bottom:24px;z-index:1039;font-family:inherit}
+.nw-chat-widget{position:fixed;right:24px;bottom:24px;z-index:1045;font-family:inherit}
 .nw-chat-launch{width:61px;height:61px;display:grid;place-items:center;margin-left:auto;border-radius:50%;color:#e2d4ff;background:#262035;border:1px solid #b399f7;box-shadow:0 4px 22px #0008,0 0 20px #ae80f33b;cursor:pointer;transition:background .2s,box-shadow .2s}
 .nw-chat-launch:hover{background:#392c51;box-shadow:0 0 22px #b48bff72}
 .nw-chat-launch span{font-size:36px;font-weight:400;line-height:1}
