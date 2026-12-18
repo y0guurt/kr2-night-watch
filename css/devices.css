@@ -72,3 +72,29 @@
 .nw-device-pause:focus-visible,.nw-device-arrow:focus-visible,.nw-device-rail:focus-visible {outline:2px solid #b5a0f4;outline-offset:3px;}
 @media(max-width:991.98px) {.home-page .nw-device-rail {grid-auto-columns:calc((100% - var(--gap))/2);}}
 @media(max-width:575.98px) {.nw-device-slider {grid-template-columns:30px minmax(0,1fr) 30px;gap:6px;}.nw-device-slider .nw-device-arrow {width:30px;height:34px;font-size:19px;}.home-page .nw-device-rail {--gap:10px;grid-auto-columns:100%;}.home-page .nw-device-rail .nw-device-body h3 {min-height:0;}.home-page .nw-devices-all {font-size:16px;}.home-page .nw-device-rail .nw-device-image {aspect-ratio:1.65;}}
+
+/* KD87A — compact overview and complete technical details */
+.nw-kd87a-details {margin-bottom:9px;}
+.nw-spec-modal .modal-dialog {--bs-modal-width:880px;max-width:min(880px,calc(100% - 32px));}
+.nw-spec-overview {display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);gap:24px;align-items:center;margin:10px 0 22px;}
+.nw-spec-image {background:#111018;border:1px solid #343141;border-radius:12px;overflow:hidden;}
+.nw-spec-image img {width:100%;height:auto;display:block;}
+.nw-spec-modal .nw-spec-list {margin:0;}
+.nw-spec-list > div {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #343141;}
+.nw-spec-list dt {font-size:14px;font-weight:500;line-height:1.45;color:#aca7ba;}
+.nw-spec-list dd {font-size:14px;line-height:1.45;font-weight:600;color:#f5f3fc;margin:0;overflow-wrap:anywhere;}
+.nw-spec-expand {border:1px solid #413951;background:#14141e;border-radius:12px;padding:15px 19px;}
+.nw-spec-expand summary {color:#bdaaf8;font-weight:750;cursor:pointer;line-height:1.5;}
+.nw-spec-expand summary:focus-visible {outline:2px solid #b5a0f4;outline-offset:4px;}
+.nw-spec-modal .nw-spec-group {margin-top:24px;}
+.nw-spec-modal .nw-spec-group h3 {font-size:17px;}
+.nw-spec-kit {padding-left:20px;margin:0;color:#e5e0ee;font-size:14px;line-height:1.7;}
+.nw-spec-modal .modal-footer .btn {padding:10px 22px;width:auto;font-size:15px;}
+@media(max-width:575.98px) {
+  .nw-spec-modal .modal-dialog {max-width:calc(100% - 20px);}
+  .nw-spec-overview {grid-template-columns:minmax(0,1fr);gap:16px;}
+  .nw-spec-image {max-width:300px;justify-self:center;}
+  .nw-spec-expand {padding:12px;}
+  .nw-spec-list > div {gap:8px;}
+  .nw-spec-list dt,.nw-spec-list dd {font-size:13px;}
+}
