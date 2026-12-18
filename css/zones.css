@@ -1,0 +1,25 @@
+/* Shared zone selection: hourly price, two equal controls and tariff overlay. */
+.zone-bottom.nw-zone-bottom {display:flex;flex-direction:column;align-items:stretch;gap:12px;}
+.nw-zone-rate {display:block;color:#b9b4c9;font-size:13px;}
+.nw-zone-rate strong {font-size:23px;color:#f5f3fc;}
+.nw-zone-actions {display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;}
+.nw-zone-actions .btn {padding:10px 8px;font-size:13px;white-space:nowrap;line-height:1.35;}
+.nw-zone-actions .btn-outline-bright {border-color:#594f70;color:#e0d7fa;}
+.nw-zone-actions .btn-outline-bright:hover {background:#292238;color:#fff;}
+.nw-tariff-modal .modal-dialog {--bs-modal-width:1000px;max-width:min(1000px,calc(100% - 32px));}
+.nw-tariff-modal .modal-content {background:#171721;border-color:#625477;}
+.nw-tariff-modal .modal-header {padding-bottom:20px;}
+.nw-tariff-modal .modal-header .nw-tariff-rate {margin-top:9px;color:#c0b5de;font-size:15px;}
+.nw-tariff-modal .modal-body {padding-bottom:32px;}
+.nw-tariff-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;}
+.nw-tariff-option.tariff-card {min-width:0;padding:19px 15px;border-radius:12px;background:#1a1924;border:1px solid #3c374b;box-shadow:none;}
+.nw-tariff-option.tariff-card--featured {background:#272039;border-color:#8b76c3;}
+.nw-tariff-option.tariff-card:hover {transform:none;border-color:#a28bdf;}
+.nw-tariff-duration {font-size:12px;font-weight:650;color:#b9a6f1;margin-bottom:12px;min-height:36px;}
+.nw-tariff-option h3 {font-size:clamp(17px,2vw,22px);margin:0 0 16px;letter-spacing:-.03em;}
+.nw-tariff-cost {font-size:clamp(23px,2.7vw,32px);font-weight:850;line-height:1.2;color:#fff;white-space:nowrap;}
+.nw-tariff-option.tariff-card p {min-height:0;font-size:12px;color:#aaa5bc;margin:5px 0 18px;line-height:1.4;}
+.nw-tariff-option .btn {font-size:13px;padding:10px 7px;line-height:1.3;}
+@media(max-width:850px) {.nw-tariff-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.nw-tariff-duration {min-height:0;}}
+@media(max-width:575.98px) {.nw-tariff-modal .modal-dialog {max-width:calc(100% - 20px);}.nw-tariff-grid {gap:8px;}.nw-tariff-option.tariff-card {padding:13px 10px;}.nw-tariff-cost {font-size:22px;}.nw-tariff-option h3 {font-size:17px;}.nw-tariff-option .btn {font-size:12px;}.nw-tariff-modal .modal-body {padding-bottom:18px;}}
+@media(max-width:350px) {.nw-tariff-grid {grid-template-columns:1fr;}}
