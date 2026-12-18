@@ -166,23 +166,33 @@
         const head=document.createElement('button');head.type='button';head.className='nw-floor-title';head.setAttribute('aria-pressed',String(id===z));
         const text=document.createElement('span');text.textContent=title;const count=document.createElement('small');count.textContent=sub;head.append(text,count);
         head.addEventListener('click',()=>{switchZone(z);invalidate();refresh(true);});wrap.append(head);
-        const grid=document.createElement('div');grid.className='nw-seat-grid '+(z==='vip'?'is-vip':'nw-hall-grid');
-        places.forEach(place=>addSeat(grid,z,place));wrap.append(grid);
+        // Desk banks leave central and transverse aisles between actual rows.
+        const grid=document.createElement('div');grid.className='nw-desk-floor';
+        const columns=z==='vip'?3:cls==='nw-hall-one'?5:6;
+        for(let i=0;i<places.length;i+=columns){
+          const row=document.createElement('div');row.className='nw-desk-row';
+          const rowPlaces=places.slice(i,i+columns),split=z==='vip'?rowPlaces.length:Math.floor(columns/2);
+          const banks=z==='vip'?[rowPlaces]:[rowPlaces.slice(0,split),rowPlaces.slice(split)];
+          banks.forEach(bankPlaces=>{
+            const bank=document.createElement('div');bank.className='nw-desk-bank';
+            bankPlaces.forEach(place=>addSeat(bank,z,place));row.append(bank);
+          });
+          grid.append(row);
+        }
+        wrap.append(grid);
         return wrap;
       }
       const floor=document.createElement('div');floor.className='nw-floor-plan';
       floor.append(section('standard','Standard · зал 1','25 ПК',seatMap.inventory.standard.slice(0,25),'nw-hall-one'));
       floor.append(section('standard','Standard · зал 2','24 ПК',seatMap.inventory.standard.slice(25),'nw-hall-two'));
-      const corridor=document.createElement('div');corridor.className='nw-floor-corridor';corridor.textContent='Вход / коридор';floor.append(corridor);
+      const corridor=document.createElement('div');corridor.className='nw-floor-corridor';corridor.innerHTML='<span class="nw-corridor-entry">Вход</span><span class="nw-corridor-path" aria-hidden="true"></span><span class="nw-corridor-label">Коридор</span>';floor.append(corridor);
       floor.append(section('vip','VIP Lounge','6 ПК',seatMap.inventory.vip,'nw-floor-vip'));
-      const roomWrap=document.createElement('section');roomWrap.className='nw-floor-room nw-floor-full'+(id==='team'?' is-current':'');
-      const roomTitle=document.createElement('button');roomTitle.type='button';roomTitle.className='nw-floor-title';roomTitle.setAttribute('aria-pressed',String(id==='team'));
-      const roomName=document.createElement('span');roomName.textContent='Full Room';const roomCount=document.createElement('small');roomCount.textContent='5 ПК + PS5';roomTitle.append(roomName,roomCount);
-      roomTitle.addEventListener('click',()=>{switchZone('team');invalidate();refresh(true);});roomWrap.append(roomTitle);
       const state=!req?'unknown':id==='team'&&selected.has('ROOM')?'selected':allStates.team.ROOM;
-      const room=document.createElement('button');room.type='button';room.className='nw-room-seat is-'+state;room.dataset.seat='ROOM';room.disabled=state==='unknown'||state==='occupied'||state==='reserved';room.setAttribute('aria-pressed',String(state==='selected'));
-      room.innerHTML='<span class="nw-room-layout"><span>ПК 1</span><span>ПК 2</span><span>ПК 3</span><span>ПК 4</span><span>ПК 5</span><span>PS5</span></span><span class="nw-room-label">'+({unknown:'Выбери дату и время',free:'Выбрать комнату',selected:'Комната выбрана',occupied:'Комната занята',reserved:'Комната забронирована'}[state])+'</span>';
-      room.addEventListener('click',()=>choose('team','ROOM'));roomWrap.append(room);floor.append(roomWrap);map.append(floor);
+      const room=document.createElement('button');room.type='button';room.className='nw-floor-room nw-floor-full nw-room-seat is-'+state;room.dataset.seat='ROOM';room.disabled=state==='unknown'||state==='occupied'||state==='reserved';room.setAttribute('aria-pressed',String(state==='selected'));
+      const roomStatus=({unknown:'Укажи дату и время',free:'Выбрать комнату',selected:'Комната выбрана',occupied:'Комната занята',reserved:'Комната забронирована'}[state]);
+      room.setAttribute('aria-label','Full Room, вся комната — '+roomStatus);
+      room.innerHTML='<span class="nw-full-room-name">Full Room</span><span class="nw-full-room-detail">Бронирование всей комнаты</span><span class="nw-room-label">'+roomStatus+'</span>';
+      room.addEventListener('click',()=>choose('team','ROOM'));floor.append(room);map.append(floor);
       const free=Object.values(states).filter(s=>s==='free').length;
       hint.textContent=!req?'Укажи тариф, дату и время. Выбери зал или место на общей карте.':'Выбери свободные места. При смене зоны предыдущий выбор сбрасывается.';
       status.textContent=req&&ids.length?(id==='team'?(free?'Комната свободна':'Комната недоступна'):'В выбранной зоне свободно '+free+' из '+ids.length):'Выбери игровую зону и время.';

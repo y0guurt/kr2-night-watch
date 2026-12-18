@@ -60,3 +60,44 @@
 @media(max-width:575px){.nw-floor-plan{grid-template-columns:1fr;gap:8px}.nw-floor-room .nw-seat{min-height:43px}.nw-floor-room .nw-hall-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .nw-hall-two .nw-hall-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:575px){.nw-hall-one .nw-hall-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Architectural seating plan: walls, doors, desks and circulation. */
+.nw-seat-map{container-type:inline-size}
+.nw-floor-plan{gap:0;align-items:stretch;background:#14141e;border:1px solid #49445b;border-radius:9px;padding:8px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
+.nw-floor-room{position:relative;display:flex;flex-direction:column;border:3px solid #554e66;border-radius:3px;background-color:#1b1926;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:15px 15px;padding:9px 7px 17px;min-width:0}
+.nw-floor-room.is-current{border-color:#a88bde;box-shadow:none}
+.nw-floor-title{border-bottom:1px solid #52465e;padding:0 0 7px;margin-bottom:10px;font-size:12px}
+.nw-desk-floor{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.nw-desk-row{display:flex;gap:12px;align-items:stretch}
+.nw-desk-bank{position:relative;display:flex;flex:1;gap:2px;min-width:0;padding:4px 2px 6px;border:1px solid #73627f;border-radius:3px;background:linear-gradient(180deg,#40354d 0 4px,#30283d 4px calc(100% - 3px),#484053 calc(100% - 3px))}
+.nw-desk-bank:after{content:'';position:absolute;bottom:-4px;left:8%;right:8%;border-bottom:1px solid #9a84ad55}
+.nw-desk-bank .nw-seat{flex:1;min-width:0;min-height:36px;border-radius:3px;padding:3px 0;gap:3px;font-size:9px}
+.nw-hall-one .nw-desk-bank:first-child{flex:2}
+.nw-hall-one .nw-desk-bank:last-child{flex:3}
+.nw-floor-vip .nw-desk-floor{gap:22px;margin:0 8px;justify-content:space-around}
+.nw-floor-vip .nw-desk-bank .nw-seat{min-height:43px}
+.nw-floor-vip,.nw-floor-full{height:auto;min-height:150px;padding:17px 9px 10px}
+.nw-floor-room:after{content:'';position:absolute;z-index:1;width:28px;height:7px;left:calc(50% - 14px);background:#262335;border-left:1px solid #a48ebb;border-right:1px solid #a48ebb;pointer-events:none}
+.nw-hall-one:after,.nw-hall-two:after{bottom:-5px}
+.nw-floor-vip:after,.nw-floor-full:after{top:-5px}
+.nw-floor-corridor{position:relative;display:flex;align-items:center;gap:8px;padding:0 4px;min-height:44px;background:repeating-linear-gradient(90deg,#252232 0,#252232 15px,#211e2c 15px,#211e2c 30px);border:0}
+.nw-corridor-entry{border:1px solid #746186;background:#332841;padding:3px 7px;border-radius:3px;font-size:10px}
+.nw-corridor-path{flex:1;min-width:10px;border-top:1px dashed #9782bd}
+.nw-corridor-label{color:#ad9dc4;font-size:10px;letter-spacing:.06em}
+.nw-floor-full.nw-room-seat{align-items:center;justify-content:center;text-align:center;gap:7px;padding:16px 8px;border:3px solid #756586;background:#242131}
+.nw-full-room-name{font-weight:850;font-size:17px;line-height:1.2}
+.nw-full-room-detail{font-size:11px;font-weight:600;opacity:.8}
+.nw-floor-full .nw-room-label{font-size:11px;font-weight:800;border:1px solid currentColor;padding:5px 8px;border-radius:5px;margin-top:3px}
+.nw-floor-full.is-selected{background:#a98be9;border-color:#deccff;color:#1c142b;box-shadow:0 0 12px #a286e94f}
+.nw-floor-full.is-reserved{background:#403525;border-color:#967951;color:#dcc497}
+.nw-floor-full.is-occupied{background:#492631;border-color:#94515f;color:#e0a2af}
+.nw-floor-full.is-unknown{color:#aaa2bb;background:#211e29;border-color:#554e66}
+@container(max-width:465px){
+ .nw-floor-plan{grid-template-columns:1fr;row-gap:8px}
+ .nw-floor-room{padding:10px 12px 16px}
+ .nw-desk-row{gap:24px}
+ .nw-desk-bank .nw-seat{min-height:42px;font-size:11px}
+ .nw-floor-vip .nw-desk-floor{margin-inline:0;gap:18px}
+ .nw-floor-full.nw-room-seat{min-height:130px}
+ .nw-hall-one:after,.nw-hall-two:after,.nw-floor-vip:after,.nw-floor-full:after{left:calc(50% - 14px)}
+}
