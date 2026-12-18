@@ -1,0 +1,69 @@
+/* Shared NIGHT WATCH account, header and booking. */
+.nw-header-tools{display:flex;align-items:center;gap:12px;margin-left:auto}
+.site-navbar>.container{display:flex;flex-wrap:wrap;justify-content:space-between}
+.site-navbar .navbar-collapse{flex-basis:100%}
+.nw-header-tools button{cursor:pointer}
+.nw-orders-button,.nw-profile-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#eae5ff;border:1px solid #49425e;background:#211e2c;font-weight:700;transition:background .2s,border-color .2s;color-scheme:dark}
+.nw-orders-button{padding:10px 15px;border-radius:10px;font-size:.9rem;white-space:nowrap}
+.nw-profile-button{width:44px;height:44px;border-radius:50%;position:relative;color:#c3a9ff;flex:none}
+.nw-profile-dot{width:9px;height:9px;border-radius:50%;background:#c2a7ff;position:absolute;right:2px;bottom:2px;border:2px solid #14131a;box-shadow:0 0 7px #b395ff}
+.nw-orders-button:hover,.nw-profile-button:hover{background:#332743;border-color:#a88deb;color:#fff}
+.nw-orders-button:focus-visible,.nw-profile-button:focus-visible{outline:2px solid #bba2ff;outline-offset:3px}
+.nw-orders-button[hidden],.nw-profile-dot[hidden],.nw-account-modal [hidden],#booking-auth-note[hidden],#booking-result[hidden],#booking-checkout[hidden],#summary-zone-image[hidden],#summary-placeholder[hidden]{display:none!important}
+@media(min-width:992px){
+  .site-navbar>.container{gap:0;align-items:center}
+  .site-navbar .navbar-collapse{flex-basis:100%!important;border-top:1px solid #ffffff0f;margin-top:3px;padding-top:3px}
+  .site-navbar .navbar-nav{margin-left:0!important;gap:17px!important}
+  .site-navbar .nav-link{padding-left:0!important;padding-right:10px!important}
+}
+@media(max-width:991px){.nw-header-tools .nav-book{display:none}.nw-header-tools{gap:8px}.site-navbar .navbar-collapse{flex-basis:100%}}
+@media(max-width:460px){.nw-orders-button{width:42px;height:42px;padding:0}.nw-orders-button span{display:none}.nw-profile-button{width:40px;height:40px}.nw-header-tools{gap:6px}.site-navbar .brand-logo{width:43px;height:43px}.site-navbar .brand-name{font-size:.85rem}.site-navbar .navbar-toggler{padding:5px}}
+.nw-account-modal .modal-content{background:#191721;color:#f5f2fb;border:1px solid #57506c;border-radius:20px;box-shadow:0 22px 80px #0008}
+.nw-account-modal .modal-header{border:0;padding:27px 28px 8px;align-items:flex-start}
+.nw-account-modal .modal-title{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:850;color:#c3aaff}
+.nw-account-modal .modal-body{padding:15px 28px 26px}
+.nw-account-modal p{color:#aaa5b7;line-height:1.55}
+.nw-account-modal .form-label{color:#bfb8cf}
+.nw-phone-field{display:flex;align-items:center;gap:9px;border:1px solid #45404f;border-radius:10px;background:#111117;padding:12px 14px;font-size:1.15rem}
+.nw-phone-field:focus-within{border-color:#b69bf6;box-shadow:0 0 0 3px #a88af326}
+.nw-phone-field input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#fff;letter-spacing:.03em}
+.nw-phone-field input::placeholder{color:#777182}
+.nw-account-modal .nw-account-note{font-size:.80rem;margin:14px 0 0}
+.nw-account-modal .nw-account-error{color:#ffb5bc;margin:8px 0 0;font-size:.88rem}
+.nw-profile-number{font-size:1.4rem;font-weight:750;color:#e7dcff;background:#211d2b;padding:15px;border-radius:10px;border:1px solid #454057}
+.nw-orders-modal .modal-dialog{max-width:660px}
+.nw-order-item{border:1px solid #423a50;border-radius:12px;padding:16px;margin-bottom:12px;background:#201c29}
+.nw-order-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nw-order-head h3{font-size:1rem;margin:0;color:#f5f1fc;font-weight:750}
+.nw-order-head strong{color:#c6a9ff;white-space:nowrap}
+.nw-order-item p{margin:8px 0;font-size:.9rem}
+.nw-order-status{display:inline-block;font-size:.76rem;color:#c5b7e9}
+.nw-intro-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,24vw,280px);align-items:center;gap:22px}
+.nw-intro-copy{min-width:0}
+.nw-intro-wolf{display:flex;align-items:center;justify-content:center;min-width:0;pointer-events:none}
+.nw-intro-wolf img{display:block;width:100%;max-width:245px;max-height:210px;object-fit:contain;filter:grayscale(1) drop-shadow(0 0 3px #c7a8ff) drop-shadow(0 0 14px #9a70f3);animation:nw-intro-pulse 4.5s ease-in-out infinite}
+@keyframes nw-intro-pulse{0%,100%{filter:grayscale(1) drop-shadow(0 0 3px #c7a8ff) drop-shadow(0 0 13px #9a70f3)}45%{filter:grayscale(1) drop-shadow(0 0 5px #eadbff) drop-shadow(0 0 25px #a481ff)}70%{filter:grayscale(1) drop-shadow(0 0 4px #d4b8ff) drop-shadow(0 0 17px #9a70f3)}}
+@media(prefers-reduced-motion:reduce){.nw-intro-wolf img{animation:none}}
+.nw-zones-intro-row{flex-wrap:wrap}
+@media(max-width:575px){.nw-intro-layout{grid-template-columns:minmax(0,1fr) 70px;gap:8px}.nw-intro-wolf img{max-height:78px}.nw-intro-layout h1{overflow-wrap:anywhere}}
+.nw-booking-auth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px;margin-bottom:21px;border:1px solid #574668;background:#282135;border-radius:12px;color:#d9c9f8}
+.nw-qty-control{display:flex;align-items:center;gap:8px;max-width:220px}
+.nw-qty-control button{border:1px solid #514762;border-radius:9px;background:#24202e;color:#d1baff;font-size:1.4rem;width:44px;height:44px;flex:none}
+.nw-qty-control button:hover:not(:disabled){background:#a88bf0;color:#111}
+.nw-qty-control button:disabled{opacity:.35}
+.nw-qty-control input{text-align:center;appearance:textfield;-moz-appearance:textfield;height:44px;min-width:0}
+.nw-qty-control input::-webkit-inner-spin-button,.nw-qty-control input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nw-session-art{min-height:145px;overflow:hidden}
+.nw-session-art>img{width:100%;height:100%;object-fit:cover}
+.nw-session-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;color:#aaa1bc;font-size:.85rem;width:100%;height:100%;background:radial-gradient(ellipse,#292138,#15141b)}
+.nw-session-placeholder img{width:65px;height:65px;object-fit:contain;filter:grayscale(1) drop-shadow(0 0 7px #a68ae8)}
+.nw-booking-result{padding:13px 15px;margin-top:15px;border-radius:10px;background:#29233b;border:1px solid #665287;color:#dfd1ff}
+.nw-booking-result.is-error{border-color:#80535e;background:#2c2028;color:#ffc1ca}
+.nw-checkout-panel{padding:22px;border:1px solid #61517f;border-radius:16px;margin-top:18px;background:linear-gradient(155deg,#262034,#19171f)}
+.nw-checkout-panel h2{font-size:1.2rem;font-weight:800;margin:0 0 12px}
+.nw-checkout-panel p{color:#b6adca;font-size:.9rem}
+.nw-checkout-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0}
+.nw-checkout-total strong{font-size:1.65rem;color:#c8afff}
+.nw-checkout-panel .nw-payment-note{font-size:.73rem;margin:10px 0 0;color:#a19aaf}
+.nw-session-placeholder img{aspect-ratio:1;object-fit:contain}
+@media(max-width:360px){.site-navbar .brand-name small{font-size:.52rem}.site-navbar .brand-logo{width:34px;height:34px}.nw-header-tools{gap:4px}.nw-profile-button,.nw-orders-button{width:35px;height:35px}.site-navbar .navbar-toggler{padding:3px}}
