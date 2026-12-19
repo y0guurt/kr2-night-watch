@@ -5,6 +5,31 @@
  const date=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
  const element=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
  const action=(text,handler,cls='btn btn-glow')=>{const b=element('button',cls,text);b.type='button';b.addEventListener('click',handler);return b;};
+ function countdownParts(start,now=Date.now()){
+  const remaining=Math.max(0,Math.ceil((start-now)/1000));
+  return [Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60].map(n=>String(n).padStart(2,'0'));
+ }
+ // The home-page countdown and the registration page share one event schedule.
+ let upcomingEvent=null;
+ function renderUpcoming(){
+  const target=$('nwUpcomingDate');
+  if(!target)return;
+  const now=Date.now();
+  if(!upcomingEvent||upcomingEvent.start<=now){
+   upcomingEvent=club.tournaments(new Date(now)).find(t=>t.game==='CS2');
+   if(!upcomingEvent)return;
+   target.textContent=date(upcomingEvent.date)+' · '+upcomingEvent.time;
+   $('nwUpcomingFormat').textContent=upcomingEvent.format;
+   $('nwUpcomingPrize').textContent=money(upcomingEvent.prize);
+  }
+  // Calculate from the actual clock so background tabs never accumulate drift.
+  const parts=countdownParts(upcomingEvent.start,now);
+  ['Days','Hours','Minutes','Seconds'].forEach((unit,i)=>{
+   const node=$('nwUpcoming'+unit),value=parts[i];
+   if(node&&node.textContent!==value)node.textContent=value;
+  });
+ }
+ if($('nwUpcomingDate')){renderUpcoming();setInterval(renderUpcoming,1000);document.addEventListener('visibilitychange',renderUpcoming);}
  // Notifications are available on every page, including for visitors who have not signed in.
  const tools=document.querySelector('.nw-header-tools');
  if(tools){
@@ -77,6 +102,27 @@
   if(!ok){$('nwClubError').textContent='Не удалось сохранить. Проверь данные и баланс.';return;}
   pending=null;modal.hide();render();
  });
+ // One clock updates all tournament cards without rebuilding them every second.
+ let eventTimers=[];
+ function updateEventTimers(){
+  const now=Date.now();
+  if(eventTimers.some(t=>t.start<=now)){render();return;}
+  eventTimers.forEach(t=>countdownParts(t.start,now).forEach((value,i)=>{
+   if(t.digits[i].textContent!==value)t.digits[i].textContent=value;
+  }));
+ }
+ function makeEventTimer(t){
+  const timer=element('div','nw-event-countdown');
+  timer.setAttribute('role','timer');timer.setAttribute('aria-live','off');timer.setAttribute('aria-label','До начала '+t.game);
+  timer.append(element('span','nw-event-countdown-caption','До старта'));
+  const grid=element('div','nw-event-countdown-grid');
+  const digits=[],parts=countdownParts(t.start);
+  ['дни','часы','минуты','секунды'].forEach((unit,i)=>{
+   const cell=element('div','nw-event-countdown-unit'),digit=element('strong','',parts[i]);
+   digits.push(digit);cell.append(digit,element('small','',unit));grid.append(cell);
+  });
+  timer.append(grid);eventTimers.push({start:t.start,digits});return timer;
+ }
  function render(){
   $('nwPassBalance').textContent=account.getPhone()?'Баланс: '+club.balance()+' часов':'Войди, чтобы увидеть баланс';
   passes.replaceChildren();
@@ -85,17 +131,18 @@
    card.append(element('h3','nw-pass-hours',plan.hours+' часов'),element('p','nw-club-card-text','Standard Zone · '+money(Math.round(plan.price/plan.hours))+' / час'),element('strong','nw-club-price',money(plan.price)),action(account.getPhone()?'Купить абонемент':'Войти и купить',()=>open('pass',plan)));
    passes.append(card);
   }
-  events.replaceChildren();const registered=club.registrations(),data=club.tournaments();
+  eventTimers=[];events.replaceChildren();const registered=club.registrations(),data=club.tournaments();
   // Preserve earlier registrations so a user can review/cancel from the same page.
   for(const r of registered)if(!data.some(t=>t.id===r.id)&&r.start>Date.now())data.push(r);
   data.sort((a,b)=>a.start-b.start);
   for(const t of data){
    const card=element('article','nw-club-card nw-event-card'),r=registered.find(x=>x.id===t.id);
    card.append(element('span','nw-event-format',t.format),element('h3','',t.game),element('p','nw-club-card-text',t.kind+' · '+date(t.date)+', '+t.time),element('div','nw-event-prize','Призовой фонд: '+money(t.prize|| (t.game==='CS2'?15000:10000))));
+   card.append(makeEventTimer(t));
    if(r){card.append(element('p','nw-event-registered','Заявка: '+r.name));if(Array.isArray(r.roster)){const detail=element('details','nw-roster-summary');detail.append(element('summary','','Состав · '+r.roster.length+' игроков'));r.roster.forEach(p=>detail.append(element('p','',p.nick+' · '+p.profile)));card.append(detail);}card.append(action('Отменить регистрацию',()=>{if(window.confirm('Отменить регистрацию?'))club.cancel(t.id);},'btn btn-outline-bright'));}
    else card.append(action(account.getPhone()?'Зарегистрироваться':'Войти и зарегистрироваться',()=>open('event',t)));
    events.append(card);
   }
  }
- window.addEventListener('nw:accountchanged',render);window.addEventListener('nw:clubchanged',render);window.addEventListener('storage',render);render();
+ window.addEventListener('nw:accountchanged',render);window.addEventListener('nw:clubchanged',render);window.addEventListener('storage',render);render();setInterval(updateEventTimers,1000);document.addEventListener('visibilitychange',updateEventTimers);
 })();

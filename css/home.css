@@ -85,3 +85,36 @@
 @media (max-width:991.98px) {.home-hero-panel {min-height:0;}.home-hero-art {padding:12px 24px 32px;}.home-mark {width:320px;min-height:0;}.home-mark img {margin:-25px 0 -54px;}.home-stats-grid {grid-template-columns:repeat(2,minmax(0,1fr));}.home-stat:nth-child(3) {border-left:0;}.home-stat:nth-child(n+3) {border-top:1px solid #30303d;}}
 @media (max-width:575.98px) {.home-hero h1 {font-size:clamp(31px,8.5vw,48px);}.home-hero-art {padding:12px 20px 25px;}.home-mark {width:min(100%,245px);}.home-mark img {margin:-17px 0 -40px;}.home-mark-name {font-size:19px;}.home-stat {padding:15px 13px;min-height:104px;}.home-stat strong {font-size:21px;}.home-stat span {font-size:13px;}}
 @media (prefers-reduced-motion:reduce) {.home-mark::before,.home-mark img {animation:none;}}
+
+/* Upcoming event: compact announcement, linked to the shared tournament calendar. */
+.nw-upcoming-section{margin-top:20px}
+.nw-upcoming-banner{position:relative;display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:28px;align-items:center;overflow:hidden;padding:28px 30px;border:1px solid #55436f;border-radius:16px;background:linear-gradient(90deg,#211b2e 0%,#211b2eef 32%,#211b2edd 52%,#211b2eba 100%),url('../images/zone-vip.webp') center right/cover no-repeat,#211b2e;box-shadow:inset 4px 0 #9e80e5;color:#f6f2fd;text-decoration:none!important;transition:border-color .2s,box-shadow .2s}
+.nw-upcoming-banner:hover,.nw-upcoming-banner:focus-visible{color:#fff;border-color:#c39bff;box-shadow:inset 4px 0 #c39bff,0 0 24px #a279e424}
+.nw-upcoming-banner:focus-visible{outline:2px solid #c39bff;outline-offset:4px}
+.nw-upcoming-copy,.nw-upcoming-info{min-width:0}
+.nw-upcoming-status{display:inline-flex;align-items:center;gap:8px;color:#dac1ff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.075em}
+.nw-upcoming-status i{width:7px;height:7px;border-radius:50%;background:#c9a2ff;box-shadow:0 0 10px #be94ff;animation:nw-event-pulse 2.4s ease-in-out infinite}
+@keyframes nw-event-pulse{0%,100%{box-shadow:0 0 4px #be94ff}50%{box-shadow:0 0 5px 5px #be94ff35,0 0 13px #be94ff}}
+.nw-upcoming-copy h2{margin:8px 0 6px;font-size:clamp(28px,3vw,44px);font-weight:900;letter-spacing:-.04em;line-height:1.04}
+.nw-upcoming-copy h2 span{color:#c3a6ff}
+.nw-upcoming-copy p{margin:0;color:#d0c8db;font-size:14px;line-height:1.5}
+.nw-upcoming-info{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.nw-upcoming-facts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 23px}
+.nw-upcoming-facts>div{display:flex;flex-direction:column;gap:5px}
+.nw-upcoming-facts small{color:#c2b5d4;font-size:12px;font-weight:600}
+.nw-upcoming-facts strong{font-size:clamp(14px,1.4vw,19px);font-weight:850;white-space:nowrap;line-height:1.2}
+.nw-upcoming-facts .nw-upcoming-prize{color:#d8bfff}
+.nw-upcoming-cta{display:inline-flex;align-items:center;gap:24px;padding:10px 20px;border-radius:8px;background:#b69af7;color:#20152d;font-size:14px;font-weight:850;transition:background .2s}
+.nw-upcoming-banner:hover .nw-upcoming-cta{background:#d2baff}
+@media(min-width:1200px){.nw-upcoming-info{flex-direction:row;align-items:center;justify-content:space-between}.nw-upcoming-cta{flex:none}.nw-upcoming-facts{gap:12px 20px}}
+@media(max-width:767px){.nw-upcoming-banner{grid-template-columns:1fr;gap:20px;padding:22px;background-position:75% center}.nw-upcoming-info{gap:15px}.nw-upcoming-facts{gap:12px 22px}.nw-upcoming-cta{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.nw-upcoming-status i{animation:none}.nw-upcoming-banner,.nw-upcoming-cta{transition:none}}
+
+/* Live countdown: fixed-width digits avoid layout shifts with every tick. */
+.nw-countdown{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:18px}
+.nw-countdown-caption{color:#d9c9ed;font-size:12px;font-weight:650}
+.nw-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(100%,328px)}
+.nw-countdown-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:8px 3px 7px;border:1px solid #6b518a;border-radius:8px;background:linear-gradient(160deg,#332644,#231d32);box-shadow:inset 0 1px #d8c0ff15}
+.nw-countdown-unit strong{color:#f2e7ff;font-size:clamp(23px,2.4vw,32px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.04;text-shadow:0 0 12px #b187f870}
+.nw-countdown-unit small{color:#c3b0dc;font-size:10px;font-weight:600;line-height:1.35}
+@media(max-width:767px){.nw-countdown-grid{width:100%;max-width:328px}.nw-countdown{margin-top:15px}}

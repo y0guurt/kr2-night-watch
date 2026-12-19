@@ -28,8 +28,16 @@
  const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  function tournaments(now=new Date()){
   const names=[['CS2','5 × 5','Командный турнир',5,15000],['VALORANT','5 × 5','Командный турнир',5,10000],['EA SPORTS FC','1 × 1','Индивидуальный турнир',1,10000]];
-  const start=new Date(now);start.setHours(16,0,0,0);start.setDate(start.getDate()+((6-start.getDay()+7)%7));if(start<=now)start.setDate(start.getDate()+7);
-  return names.map(([game,format,kind,players,prize],i)=>{const d=new Date(start);d.setDate(d.getDate()+i*7);return {id:game.replace(/[^A-Z0-9]/gi,'')+'-'+dateKey(d),game,format,kind,players,prize,date:dateKey(d),time:'16:00',start:+d};});
+  // Each game has its own recurring Saturday slot; starting one event cannot move another.
+  const anchor=new Date(2026,11,19,16,0,0,0);
+  const localDay=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+  return names.map(([game,format,kind,players,prize],i)=>{
+   const d=new Date(anchor);d.setDate(d.getDate()+i*7);
+   const cycles=Math.max(0,Math.floor((localDay(now)-localDay(d))/21));
+   d.setDate(d.getDate()+cycles*21);
+   if(d<=now)d.setDate(d.getDate()+21);
+   return {id:game.replace(/[^A-Z0-9]/gi,'')+'-'+dateKey(d),game,format,kind,players,prize,date:dateKey(d),time:'16:00',start:+d};
+  });
  }
  const registrations=()=>rows(REG_KEY).filter(r=>r.phone===phone());
  function rosterError(event,team,players){
