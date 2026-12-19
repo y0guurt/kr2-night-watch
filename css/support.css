@@ -61,3 +61,25 @@
 .nw-chat-widget button:focus-visible{outline:2px solid #decaff;outline-offset:2px}
 @media(max-width:575px){.nw-chat-widget{right:12px;bottom:12px}.nw-chat-launch{width:54px;height:54px}.nw-chat-panel{width:min(410px,calc(100vw - 24px));height:min(640px,calc(100dvh - 90px));margin-bottom:9px}.nw-chat-head{padding:13px}.nw-chat-head h2{font-size:15px}.nw-chat-messages{padding:12px}.nw-chat-bottom{padding:10px}.nw-chat-prompts button{font-size:11px}}
 @media(max-height:520px){.nw-chat-panel{height:calc(100dvh - 83px)}.nw-chat-prompts{max-height:62px;overflow:auto}.nw-chat-note{display:none}.nw-chat-head{padding:10px 12px}.nw-chat-widget{bottom:8px}.nw-chat-launch{width:49px;height:49px}}
+
+/* Practical visit information below the map. */
+.nw-contact-map-section{padding-bottom:30px}
+.nw-contact-extra{padding:10px 0 64px}
+.nw-contact-extra-heading{margin:0 0 20px}
+.nw-contact-extra-heading h2{font-size:clamp(26px,3vw,38px);font-weight:850;letter-spacing:-.03em;margin:0 0 7px}
+.nw-contact-extra-heading h2 span{color:#b9a1f7}
+.nw-contact-extra-heading p{color:#b8afc9;margin:0;font-size:14px}
+.nw-contact-guide,.nw-contact-team{display:flex;flex-direction:column;align-items:flex-start;border:1px solid #49405e;border-radius:18px;background:linear-gradient(145deg,#282037,#181720 80%);overflow:hidden}
+.nw-contact-guide{padding:26px;gap:16px}
+.nw-contact-guide h3,.nw-contact-team h3{margin:0;font-size:clamp(21px,2.2vw,27px);font-weight:850;letter-spacing:-.02em}
+.nw-visit-steps{list-style:none;counter-reset:visit;padding:0;margin:0;width:100%;display:flex;flex-direction:column;gap:15px}
+.nw-visit-steps li{counter-increment:visit;display:flex;align-items:flex-start;gap:13px}
+.nw-visit-steps li::before{content:counter(visit);display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;border:1px solid #705994;background:#332744;color:#d4beff;font-size:14px;font-weight:800}
+.nw-visit-steps strong{display:block;color:#f0eafa;font-size:15px;font-weight:750;margin:0 0 3px}
+.nw-visit-steps p,.nw-contact-team p{font-size:14px;color:#b9afc9;margin:0;line-height:1.55}
+.nw-contact-guide>.btn{margin-top:auto}
+.nw-contact-team-photo{width:100%;height:clamp(140px,14vw,200px);background:linear-gradient(180deg,#16142015,#1d182d55),url('../images/zone-fullroom.webp') center 53%/cover no-repeat;border-bottom:1px solid #493b5e}
+.nw-contact-team-content{display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:12px;padding:23px 26px;width:100%}
+.nw-contact-team-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:4px}
+.nw-contact-extra .btn{font-size:14px;white-space:normal}
+@media(max-width:767px){.nw-contact-extra{padding-bottom:40px}.nw-contact-guide,.nw-contact-team-content{padding:19px}.nw-contact-team-actions{width:100%}.nw-contact-team-actions>*{flex:1}}

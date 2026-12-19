@@ -53,3 +53,10 @@ html{scrollbar-gutter:stable}
   .site-header .nw-orders-button,.site-header .nw-profile-button{width:35px;height:35px;min-height:35px}
   .site-header .navbar-toggler{padding:3px}
 }
+
+/* Streamlined primary navigation. The booking action stays available on mobile. */
+.site-header .nw-header-tools .nw-book-short,.site-header .nw-header-tools .nw-book-icon{display:none}
+@media(min-width:992px){.site-header .site-navbar .navbar-collapse .navbar-nav{gap:clamp(18px,2.4vw,36px)!important}}
+@media(max-width:991.98px){.site-header .nw-header-tools .nav-book{display:inline-flex!important;min-height:40px;padding:8px 11px!important;font-size:13px!important}}
+@media(max-width:575px){.site-header .nw-header-tools .nw-book-text{display:none}.site-header .nw-header-tools .nw-book-short{display:inline}.site-header .nw-header-tools .nav-book{gap:3px;padding:7px 9px!important;min-height:36px;font-size:12px!important}}
+@media(max-width:460px){.site-header .nw-header-tools .nw-book-short,.site-header .nw-header-tools .nw-book-arrow{display:none}.site-header .nw-header-tools .nw-book-icon{display:inline-flex}.site-header .nw-header-tools .nav-book{width:32px;height:32px;min-height:32px;justify-content:center;padding:0!important}}
